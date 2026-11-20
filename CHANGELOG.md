@@ -1,0 +1,49 @@
+# KTASKS 1.5.0 — 14/11/2026
+
+- Đổi tên phần mềm thành KTASKS, giữ định danh cài đặt và dữ liệu hiện tại.
+- Giao diện sáng, gọn theo ảnh tham chiếu; nhãn màu dịu, thanh công cụ một hàng và panel chi tiết nhỏ hơn.
+- Tab Docs: ghi chú riêng từng dự án, tìm kiếm, tạo/sửa/xóa, hoàn tác và tự lưu; nội dung có trong sao lưu JSON.
+- Bật/tắt word wrap cho tên task và các cột text trong menu Cột; hỗ trợ sửa văn bản nhiều dòng.
+- Định dạng màu cả hàng theo trạng thái, ưu tiên hoặc trường tùy chỉnh. Hỗ trợ checkbox, text/số/ngày, bật/tắt và sắp thứ tự quy tắc.
+- Checkbox của cột tùy chỉnh được canh giữa.
+- Giữ ghi chú và quy tắc khi sửa dự án; tự dọn quy tắc phụ thuộc khi xóa trường. Bản sao lưu cũ vẫn được hỗ trợ.
+
+# MYTASK 1.4.0 — 11/11/2026
+
+- Đổi tên ứng dụng từ MYNOTE thành MYTASK và dùng icon mới.
+- Các control trên thanh công cụ dùng menu đồng nhất, tránh lỗi box chọn của Windows.
+- Chọn cột sắp xếp và chiều tăng/giảm; hỗ trợ trường tùy chỉnh, số và ngày.
+- Chọn nhóm theo trạng thái, ưu tiên, dự án, hạn hoặc trường tùy chỉnh; List/Board dùng chung thiết lập. Tạo trong nhóm điền sẵn giá trị; kéo task giữa nhóm cập nhật trường đó.
+- Kéo thả vị trí cột, dùng Alt + mũi tên hoặc nút lên/xuống trong menu Cột; nhớ riêng theo dự án.
+- Chỉnh màu Cao/Trung bình/Thấp trong Tùy chỉnh trường hoặc Cài đặt. Board dùng nền nhạt theo màu nhóm đã đặt.
+- Giữ định danh dữ liệu và khóa nhận diện bộ cài của MYNOTE để cập nhật bản cũ. Khi chuyển dự án, hỏi trước nếu có trường không tương thích.
+
+# MYNOTE 1.3.0 — 10/11/2026
+
+- Chữ task mặc định 16px; có lựa chọn 14/16/18px và tự nhớ cỡ chữ.
+- Kéo mép tiêu đề để co giãn từng cột; nhấp đúp để vừa nội dung. Có ô nhập độ rộng và thao tác bàn phím.
+- Menu Cột cho phép ẩn/hiện, khôi phục và nhớ bố cục riêng cho từng dự án trên máy.
+- Dropdown có 12 màu gợi ý cùng bộ chọn màu tùy ý và mã HEX.
+- Menu Ưu tiên và Hạng mục nền trắng, nhãn màu riêng cho từng lựa chọn, có dấu chọn; hỗ trợ chuột và bàn phím.
+- Giữ nguyên dữ liệu SQLite, định dạng sao lưu và định danh ứng dụng để cập nhật từ các bản cũ.
+
+# MYNOTE 1.2.0 — 10/11/2026
+
+- Thêm task nhanh và sửa tên, trạng thái, ưu tiên, hạn, trường tùy chỉnh ngay trên Danh sách.
+- Mở form chi tiết từ form nhanh giữ lại bản nháp đang nhập.
+- Nhãn trạng thái, ưu tiên và dropdown dùng màu đậm, chữ tự chọn đen/trắng để bảo đảm độ tương phản.
+- Chọn màu cạnh từng lựa chọn dropdown, kể cả khi thêm lựa chọn mới.
+- Bỏ view Table; giữ List/Board và Tổng quan. Lựa chọn Table cũ tự chuyển sang List.
+- Giữ nguyên định dạng dữ liệu, đường dẫn SQLite và tương thích dữ liệu bản trước.
+
+# MYNOTE 1.1.0 — 10/11/2026
+
+- Giao diện workspace mới: thanh điều hướng dọc, sidebar dự án và điểm nhấn tím theo bản preview đã duyệt.
+- Danh sách/Bảng hiển thị subtask ngay dưới task cha; hỗ trợ bung/thu, thêm, sửa tên và hoàn thành tại chỗ.
+- Ẩn hoàn thành áp dụng cả các subtask đã xong trong danh sách.
+- Panel chi tiết có nút đóng, mở rộng và thu gọn; giữ tự lưu và đưa focus về task khi đóng.
+- Cấu hình WebView2 cho kéo thả HTML5 trong Board trên Windows.
+- Giữ định danh ứng dụng, đường dẫn SQLite và định dạng dữ liệu để cập nhật từ 1.0.
+- Kiểm thử native có hồ sơ QA riêng để không ghi vào workspace đang dùng.
+
+Bản Windows dành cho Windows 10/11 x64, sử dụng Tauri + SQLite. Bộ cài có kèm WebView2; không cần Node.js/Rust trên máy sử dụng.

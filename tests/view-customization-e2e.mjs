@@ -1,0 +1,92 @@
+import { selectChoice, choiceValue } from './select-choice.mjs';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { createWorkspace, STORAGE_KEY } from '../lib/model.ts';
+import { columnStorageKey } from '../lib/column-preferences.ts';
+const { chromium }=createRequire(import.meta.url)(process.env.MYNOTE_PLAYWRIGHT||'playwright');
+const browser=await chromium.launch({channel:'msedge',headless:true});
+const context=await browser.newContext({viewport:{width:1440,height:1000},locale:'vi-VN',reducedMotion:'reduce'});
+const data=createWorkspace();data.tasks[0].subtasks=[{id:'a',title:'Kiểm tra độ rộng cột',done:false},{id:'b',title:'Chọn màu gợi ý',done:true}];
+await context.addInitScript(({key,json})=>{if(!localStorage.getItem(key))localStorage.setItem(key,json);},{key:STORAGE_KEY,json:JSON.stringify(data)});
+const page=await context.newPage();page.setDefaultTimeout(15000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const header=id=>page.locator(`.hierarchy-table th[data-column-id="${id}"]`);
+const width=async id=>(await header(id).boundingBox()).width;
+async function closeDetails(){const p=page.getByRole('complementary',{name:'Chi tiết công việc',exact:true});if(await p.isVisible())await p.getByRole('button',{name:'Đóng chi tiết',exact:true}).click();}
+async function settle(){await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));}
+async function menu(){await page.getByRole('button',{name:'Ẩn hiện và độ rộng cột',exact:true}).click();}
+async function screenshot(name){await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:`outputs/display-${name}.png`});}
+try{
+  await page.goto(process.env.MYNOTE_URL||'http://127.0.0.1:1420/',{waitUntil:'networkidle'});await closeDetails();await settle();
+  assert.equal(await page.locator('.hierarchy-task-title').first().evaluate(el=>getComputedStyle(el).fontSize),'16px');
+  await selectChoice(page, page.getByLabel('Cỡ chữ giao diện',{exact:true}), 'large');
+  assert.equal(await page.locator('.hierarchy-task-title').first().evaluate(el=>getComputedStyle(el).fontSize),'18px');
+  await selectChoice(page, page.getByLabel('Cỡ chữ giao diện',{exact:true}), 'small');
+  assert.equal(await page.locator('.hierarchy-task-title').first().evaluate(el=>getComputedStyle(el).fontSize),'14px');
+  await selectChoice(page, page.getByLabel('Cỡ chữ giao diện',{exact:true}), 'medium');
+  await screenshot('comfortable');
+  console.log('PASS: Readable 16px default and working 14/16/18px controls.');
+  const before=await width('name');const handle=page.getByRole('separator',{name:'Đổi độ rộng cột Tên công việc',exact:true});const box=await handle.boundingBox();
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(box.x+box.width/2+90,box.y+box.height/2,{steps:10});await page.mouse.up();
+  assert(Math.abs(await width('name')-before-90)<2);
+  await handle.press('ArrowLeft');assert(Math.abs(await width('name')-before-80)<2);
+  const savedWidth=await width('name');
+  await menu();const panel=page.getByRole('region',{name:'Thiết lập cột',exact:true});
+  assert(await panel.getByRole('checkbox',{name:'Tên công việc',exact:true}).isDisabled());
+  await panel.getByRole('checkbox',{name:'Ưu tiên',exact:true}).uncheck();
+  await panel.getByRole('checkbox',{name:'Hạn hoàn thành',exact:true}).uncheck();
+  assert.equal(await header('priority').count(),0);assert.equal(await header('due').count(),0);
+  assert.equal(await page.locator('.hierarchy-child-row').first().getByRole('cell').count(),3);
+  await panel.getByLabel('Độ rộng: Hạng mục',{exact:true}).fill('220');await panel.getByLabel('Độ rộng: Hạng mục',{exact:true}).press('Enter');
+  assert(Math.abs(await width('field:category')-220)<2);
+  await screenshot('columns');
+  await panel.getByRole('button',{name:'Đóng thiết lập cột',exact:true}).click();
+  console.log('PASS: Pointer/keyboard resize, numeric widths, hidden columns and aligned child rows.');
+  await page.getByRole('navigation',{name:'Dự án',exact:true}).getByRole('button',{name:'Học tập & phát triển',exact:true}).click();await closeDetails();
+  assert.equal(await header('priority').count(),1);assert.equal(await header('due').count(),1);
+  await page.getByRole('navigation',{name:'Dự án',exact:true}).getByRole('button',{name:'Website cá nhân',exact:true}).click();await closeDetails();
+  assert.equal(await header('priority').count(),0);assert(Math.abs(await width('name')-savedWidth)<2);
+  await selectChoice(page, page.getByLabel('Cỡ chữ giao diện',{exact:true}), 'large');
+  await page.reload({waitUntil:'networkidle'});await closeDetails();
+  assert.equal(await choiceValue(page.getByLabel('Cỡ chữ giao diện',{exact:true})),'large');
+  assert.equal(await header('priority').count(),0);assert(Math.abs(await width('name')-savedWidth)<2);
+  const stored=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),columnStorageKey('project:website'));assert(stored.hidden.includes('priority'));
+  await menu();await page.getByRole('button',{name:'Khôi phục cột mặc định',exact:true}).click();
+  assert.equal(await header('priority').count(),1);assert.equal(await header('due').count(),1);
+  const nameInput=page.getByLabel('Độ rộng: Tên công việc',{exact:true});await nameInput.fill('1');await nameInput.press('Enter');assert(Math.abs(await width('name')-260)<2);
+  await page.getByRole('button',{name:'Đóng thiết lập cột',exact:true}).click();await handle.press('Enter');assert(await width('name')>260);
+  await menu();await page.getByLabel('Độ rộng: Trạng thái',{exact:true}).fill('400');await page.getByLabel('Độ rộng: Trạng thái',{exact:true}).press('Enter');
+  await page.getByRole('button',{name:'Đóng thiết lập cột',exact:true}).click();await page.getByRole('separator',{name:'Đổi độ rộng cột Trạng thái',exact:true}).dblclick();assert(await width('status')<400);
+  await menu();await page.getByRole('button',{name:'Khôi phục cột mặc định',exact:true}).click();await page.getByRole('button',{name:'Đóng thiết lập cột',exact:true}).click();
+  await selectChoice(page, page.getByLabel('Cỡ chữ giao diện',{exact:true}), 'medium');
+  console.log('PASS: Project-specific persistence, reload, reset, minimum widths and auto-fit.');
+  await page.getByRole('button',{name:'Tùy chỉnh trường',exact:true}).click();
+  const dialog=page.getByRole('dialog');
+  await dialog.getByRole('button',{name:'Mở bảng màu: Màu lựa chọn mới',exact:true}).click();
+  const colors=page.getByRole('region',{name:'Bảng màu Màu lựa chọn mới',exact:true});
+  assert.equal(await colors.getByRole('button',{name:/^Chọn màu /}).count(),12);
+  await screenshot('palette');
+  const paletteBox=await colors.boundingBox();const dialogBox=await dialog.boundingBox();
+  assert(paletteBox.y>=dialogBox.y && paletteBox.y+paletteBox.height<=dialogBox.y+dialogBox.height,'Palette stays inside the editor.');
+  await colors.getByRole('button',{name:'Chọn màu Tím',exact:true}).focus();await page.keyboard.press('ArrowRight');await page.keyboard.press('Enter');
+  assert.equal(await colors.count(),0);assert.equal(await dialog.count(),1);
+  await dialog.getByLabel('Tên lựa chọn mới',{exact:true}).fill('Màu gợi ý');await dialog.getByRole('button',{name:'Thêm lựa chọn',exact:true}).click();
+  await dialog.getByRole('button',{name:'Mở bảng màu: Màu lựa chọn mới',exact:true}).click();
+  await page.getByLabel('Mã màu: Màu lựa chọn mới',{exact:true}).fill('#1f2937');await page.getByLabel('Mã màu: Màu lựa chọn mới',{exact:true}).press('Enter');
+  await dialog.getByLabel('Tên lựa chọn mới',{exact:true}).fill('Màu riêng');await dialog.getByRole('button',{name:'Thêm lựa chọn',exact:true}).click();
+  await dialog.getByRole('button',{name:'Mở bảng màu: Màu lựa chọn 1',exact:true}).click();await page.keyboard.press('Escape');assert.equal(await dialog.count(),1);
+  await dialog.getByRole('button',{name:'Lưu cấu hình',exact:true}).click();
+  await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).projects[0].fields[0].options.includes('Màu riêng'),STORAGE_KEY);
+  const field=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).projects[0].fields[0],STORAGE_KEY);
+  assert.equal(field.rules.find(r=>r.value==='Màu gợi ý').color,'#2563eb');assert.equal(field.rules.find(r=>r.value==='Màu riêng').color,'#1f2937');
+  console.log('PASS: 12 presets, keyboard palette selection, custom hex colors and Escape without closing the field editor.');
+  for(const w of [1024,768,375]){await page.setViewportSize({width:w,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
+  await screenshot('mobile');
+  await menu();const mobileColumns=await page.getByRole('region',{name:'Thiết lập cột',exact:true}).boundingBox();assert(mobileColumns.x>=0&&mobileColumns.x+mobileColumns.width<=375);
+  await page.getByRole('button',{name:'Đóng thiết lập cột',exact:true}).click();
+  await page.getByRole('button',{name:'Tùy chỉnh trường',exact:true}).click();
+  await dialog.getByRole('button',{name:'Mở bảng màu: Màu lựa chọn mới',exact:true}).click();
+  const mobilePalette=await page.getByRole('region',{name:'Bảng màu Màu lựa chọn mới',exact:true}).boundingBox();const mobileDialog=await dialog.boundingBox();
+  assert(mobilePalette.x>=0&&mobilePalette.x+mobilePalette.width<=375&&mobilePalette.y>=mobileDialog.y&&mobilePalette.y+mobilePalette.height<=mobileDialog.y+mobileDialog.height,'Mobile palette stays visible.');
+  assert.deepEqual(errors,[]);console.log('4 customization groups passed; zero JavaScript errors.');
+}catch(error){await page.screenshot({path:'outputs/display-failure.png'});throw error;}
+finally{await browser.close();}

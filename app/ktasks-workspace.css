@@ -1,0 +1,162 @@
+/* KTASKS 1.5 — compact, light workspace based on the approved reference. */
+.focus-app { --ui-font:13px; --caption-font:12px; --task-font:16px; --task-row-height:46px; --control-border:#e3eaf3; color:#23354d; background:#fff; grid-template-columns:56px 224px minmax(0,1fr); }
+.focus-app[data-text-scale=small] { --ui-font:12px; --caption-font:11px; --task-font:14px; --task-row-height:42px; }
+.focus-app[data-text-scale=large] { --ui-font:14px; --caption-font:12px; --task-font:18px; --task-row-height:52px; }
+.focus-app .focus-header { height:48px; min-height:48px; padding:0 16px; border-color:#e5ebf4; }
+.focus-app .workspace-brand { font-size:15px; gap:9px; }
+.focus-app .workspace-brand-icon, .focus-app .workspace-brand-icon .app-icon { width:29px; height:29px; }
+.focus-app .workspace-quick-search { background:#f3f6fa; border:0; min-height:30px; font-size:12px; width:min(450px,35vw); }
+.focus-app .workspace-rail { width:56px; padding:12px 5px 10px; background:#1d202b; }
+.focus-app .workspace-rail button { border-radius:10px; min-height:58px; }
+.focus-app .workspace-rail button.active { background:#30244b; box-shadow:inset 0 0 0 1px #6c43a34a; }
+.focus-app .workspace-sidebar { width:224px; padding:14px 12px 10px; background:#f7f9fc; border-color:#e6edf5; }
+.focus-app .sidebar-workspace-title { margin-bottom:6px; padding:0 3px 8px; }
+.focus-app .sidebar-workspace-title > .avatar { background:#e9eef5; color:#35516f; }
+.focus-app .workspace-side-nav { gap:0; padding-bottom:12px; margin-bottom:2px; }
+.focus-app .workspace-side-nav button { padding:5px 11px; margin:0; min-height:30px; font-size:var(--ui-font); }
+.focus-app .sidebar-section-heading { color:#91a0b7; letter-spacing:.35px; font-size:11px; padding-top:6px; padding-bottom:6px; }
+.focus-app .workspace-sidebar .project-switcher nav button { min-height:37px; border-radius:7px; font-size:var(--ui-font); padding:8px 10px; }
+.focus-app .workspace-sidebar .project-switcher nav button.active { background:#eee8ff; box-shadow:none; color:#6d28d9; }
+.focus-app .sidebar-bottom button { background:#fff; border-color:#e0e8f3; border-radius:7px; font-size:12px; }
+.focus-app .main-content { padding:0 24px; position:relative; }
+.focus-app .page-heading { min-height:60px; padding:18px 0 6px; gap:12px; }
+.focus-app .page-heading h1 { font-size:20px; letter-spacing:-.45px; gap:10px; }
+.task-screen .page-heading p { display:none; }
+.project-title-icon { display:grid; place-items:center; width:36px; height:36px; border-radius:10px; }
+.focus-app .work-tabs { min-height:40px; padding-bottom:0; border-color:#e5ebf4; position:static; }
+.focus-app .view-tabs { gap:20px; }
+.focus-app .view-tabs button { font-size:var(--ui-font); min-height:39px; padding:7px 0; gap:6px; color:#6f8098; }
+.focus-app .view-tabs button.active { color:#7c3aed; border-bottom:2px solid #7c3aed; }
+.focus-app .tab-actions { gap:8px; position:absolute; top:24px; right:24px; }
+.focus-app .customize { border:1px solid #dfe7f1; border-radius:7px; padding:6px 10px; font-size:var(--ui-font); color:#5d6f89; min-height:30px; }
+.focus-app .focus-add-button { min-height:31px; border-radius:7px; font-size:var(--ui-font); padding:6px 10px; box-shadow:none; }
+.focus-app .task-toolbar { min-height:48px; padding:9px 0; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #e8eef6; }
+.focus-app .filter-controls { flex:0 1 auto; gap:6px; }
+.focus-app .task-select-trigger.is-control, .focus-app .view-sort-trigger, .focus-app .filter-chip, .column-menu-trigger { min-height:29px; padding:4px 8px; border-radius:6px; font-size:var(--ui-font); border-color:#dfe5f0; box-shadow:none; }
+.focus-app .filter-chip { color:#65758e; background:white; }
+.focus-app .view-group-control .task-select-trigger, .focus-app .view-sort-trigger { background:#f6f2ff; color:#7840d2; border-color:#e4d8ff; }
+.focus-app .search-box { margin-left:auto; min-width:100px; max-width:150px; width:140px; flex:1 1 110px; min-height:29px; border:1px solid #e1e8f3; border-radius:6px; padding:3px 8px; }
+.focus-app .search-box input { font-size:var(--ui-font) !important; padding:0 0 0 22px !important; border:0 !important; min-height:0; height:19px; line-height:19px; background:transparent; }
+.list-display-controls-host { flex-shrink:0; display:flex; align-items:center; }
+.list-display-controls-host:empty { display:none; }
+.list-display-controls-host .list-display-tools { padding:0; gap:7px; flex-wrap:nowrap; }
+.column-menu-trigger { color:#5f718d; gap:5px; background:white; }
+.column-menu-trigger > span { background:#f2edff; font-size:11px; }
+.text-size-control { gap:5px; }
+.text-size-control > span, .text-size-control > svg { display:none; }
+.text-size-control .task-select-trigger.is-control { min-width:112px; }
+.row-format-trigger { display:flex; align-items:center; justify-content:center; width:29px; height:29px; border:1px solid #dfe5f0; border-radius:6px; color:#7c639f; background:white; }
+.row-format-trigger > span { display:none; }
+.column-menu-panel { left:auto; right:0; width:min(470px,calc(100vw - 32px)); max-height:calc(100dvh - 235px); }
+.column-wrap-toggle.active { background:#ede5ff; color:#7c3aed; }
+.focus-app .hierarchy-table th { height:43px; color:#7c8da8; font-weight:500; font-size:var(--caption-font); padding:12px 8px 10px 23px; border-color:#e6edf7; }
+.column-drag-handle { opacity:.35; color:#a7b3c8; }
+.column-resizer::after { background:#edf1f8; width:1px; height:45%; }
+.focus-app .hierarchy-table td { padding:9px 8px; height:var(--task-row-height); border-color:#edf2f8; vertical-align:middle; }
+.focus-app .hierarchy-table .hierarchy-group-heading td { height:49px; padding:14px 0 8px; }
+.focus-app .hierarchy-table .hierarchy-group-add td { height:36px; padding:6px 0 8px 24px; }
+.focus-app .group-status-label { background:var(--badge-soft) !important; color:var(--badge-soft-ink) !important; font-size:var(--caption-font); border-radius:5px; padding:4px 9px; }
+.hierarchy-group[data-group-value=done] .group-status-label { background:var(--badge-fill) !important; color:var(--badge-ink) !important; }
+.focus-app .hierarchy-task-title { color:#20334d; font-weight:500; }
+.focus-app .hierarchy-task-title.is-done { color:#99a5b8; text-decoration:line-through; }
+.focus-app .hierarchy-task-name { position:relative; }
+.focus-app .hierarchy-task-name .inline-edit-title { position:absolute; right:0; opacity:0; }
+.focus-app .hierarchy-task-name .inline-add-child { position:absolute; right:25px; opacity:0; }
+.focus-app .hierarchy-task-row:hover .inline-edit-title, .focus-app .hierarchy-task-row:focus-within .inline-edit-title, .focus-app .hierarchy-task-row:hover .inline-add-child, .focus-app .hierarchy-task-row:focus-within .inline-add-child { opacity:1; }
+.focus-app .hierarchy-task-row:hover td { background:#faf9ff; }
+.focus-app .hierarchy-task-row.is-selected td { background:#f5f1ff; }
+.focus-app .hierarchy-task-row.is-selected td:first-child { box-shadow:none; }
+.focus-app .hierarchy-table .task-select-trigger { min-height:28px; border-radius:6px; padding:4px 7px; border:1px solid #e0e8f3; background:#f3f6fa; color:#51647f; }
+.focus-app .hierarchy-table .task-select-trigger.is-priority { gap:3px; padding-left:6px; padding-right:6px; }
+.focus-app .task-select-trigger.is-priority > span:first-of-type { gap:4px; }
+.focus-app .task-select-trigger.is-priority > span:first-of-type svg { width:11px; }
+.focus-app .task-select-trigger.is-priority > svg { width:10px; }
+.focus-app .hierarchy-table .task-select-trigger.is-category { gap:3px; padding-left:6px; padding-right:6px; }
+.focus-app .hierarchy-table .task-select-trigger.is-category > span:first-of-type { gap:4px; }
+.focus-app .hierarchy-table .task-select-trigger.is-category > svg { width:10px; }
+.focus-app .task-select-trigger.has-color, .focus-app .hierarchy-table .status-badge, .focus-app .custom-value.colored, .task-choice-label[style] { background:var(--badge-soft) !important; color:var(--badge-soft-ink) !important; }
+.focus-app .task-select-trigger.has-color { border-color:color-mix(in srgb,var(--badge-fill) 22%,white); }
+.task-select-dot { width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.focus-app .hierarchy-table .due-label { color:#647894; }
+.focus-app .hierarchy-table .task-select-trigger:focus-visible, .focus-app .task-select-trigger[data-state=open] { outline:2px solid #b99cf0; outline-offset:1px; }
+.focus-app .complete-button.checked { background:#10b981; border-color:#10b981; }
+.focus-app .hierarchy-table td.is-checkbox-cell { text-align:center; }
+.focus-app .hierarchy-table td.is-checkbox-cell > input[type=checkbox] { display:block; margin:0 auto; width:17px; height:17px; accent-color:#8b5cf6; }
+.focus-app .hierarchy-table td.wrap-column .hierarchy-task-title, .focus-app .hierarchy-table td.wrap-column .hierarchy-cell-value, .focus-app .hierarchy-table td.wrap-column .custom-value { display:block; white-space:pre-wrap; overflow:visible; overflow-wrap:anywhere; text-overflow:clip; line-height:1.55; max-width:100%; }
+.focus-app .hierarchy-table td.wrap-column .hierarchy-cell-value { width:100%; text-align:left; }
+.focus-app .hierarchy-table td.wrap-column textarea { min-height:70px; resize:vertical; width:100%; font-size:var(--ui-font); }
+.focus-app .hierarchy-table .has-row-format > td, .focus-app .hierarchy-table .has-row-format:hover > td, .focus-app .hierarchy-table .has-row-format.is-selected > td { background:var(--row-fill) !important; }
+.focus-app .hierarchy-table .has-row-format.is-selected > td:first-child { box-shadow:inset 3px 0 var(--row-accent); }
+.focus-app .task-details { width:380px; min-width:350px; border-color:#e2eaf4; box-shadow:-3px 0 10px #203a5f03; }
+.focus-app .details-expanded .task-details { width:65%; min-width:380px; }
+.focus-app .details-top { min-height:44px; height:44px; padding:8px 18px; border-bottom:1px solid #eef2f8; }
+.focus-app .details-save-state { color:#059669; background:#ecfdf5; border-radius:20px; padding:3px 8px; font-size:11px; }
+.focus-app .detail-document { padding:20px 20px 30px; }
+.focus-app .detail-document-icon { display:grid; place-items:center; width:30px; height:30px; padding:5px; border-radius:8px; background:#f1eaff; margin-bottom:18px; }
+.focus-app .detail-document-icon svg { width:20px; height:20px; }
+.focus-app .detail-title-input { font-size:calc(var(--task-font) * 1.2) !important; line-height:1.4 !important; letter-spacing:-.3px; margin-bottom:26px; }
+.focus-app .details-expanded .detail-title-input { font-size:26px !important; }
+.focus-app .detail-properties { gap:0; }
+.focus-app .detail-properties > label { display:grid; grid-template-columns:120px minmax(0,1fr); align-items:center; gap:10px; min-height:40px; margin:0 0 2px; }
+.focus-app .detail-properties > label > span { font-size:var(--ui-font) !important; color:#7b8daa; }
+.focus-app .detail-properties .task-select-trigger, .focus-app .detail-properties input { min-width:0; width:100%; min-height:30px; font-size:var(--ui-font) !important; border-radius:7px; padding:5px 8px; border:1px solid #e1e8f3; background:#f3f6fa; color:#48617f; }
+.focus-app .detail-section { border-color:#edf2f8; margin-top:22px; padding-top:20px; }
+.focus-app .detail-section-title { color:#7c8fac; margin-bottom:16px; }
+.focus-app .detail-section-title h3 { font-size:var(--ui-font); }
+.focus-app .custom-properties .field { display:grid; grid-template-columns:110px minmax(0,1fr); align-items:center; gap:10px; margin:8px 0; }
+.focus-app .custom-properties .field > span { color:#74859d; font-size:var(--ui-font) !important; }
+.focus-app .custom-properties .detail-section-title h3 { text-transform:uppercase; letter-spacing:.5px; font-size:11px; }
+.focus-app .custom-properties .task-select-trigger { width:100%; font-size:var(--ui-font); }
+.focus-app .detail-notes { border:1px solid #e2eaf5 !important; background:#f9fbfe !important; border-radius:12px !important; padding:12px !important; min-height:104px; font-size:var(--ui-font) !important; line-height:1.6; }
+.focus-app .detail-document .subtask-title, .focus-app .detail-document .subtask-add input { font-size:var(--ui-font) !important; }
+.focus-app .work-footer { min-height:25px; padding:5px 0; color:#8c9db5; border-color:#edf2f8; font-size:11px; }
+.row-rules-intro { display:flex; align-items:flex-start; gap:12px; margin-bottom:20px; color:#7c3aed; }
+.row-rules-intro p { color:#70819a; line-height:1.7; font-size:13px; margin-top:5px; }
+.row-rule-card { border:1px solid #e0e8f3; border-radius:10px; margin-bottom:12px; background:#fbfcff; }
+.row-rule-card > header { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-bottom:1px solid #e9eef6; }
+.row-rule-card > header > label, .row-rule-card > header > div { display:flex; align-items:center; gap:8px; }
+.row-rule-card > header strong { font-size:13px; color:#4f617d; }
+.row-rule-controls { display:flex; align-items:flex-start; flex-wrap:wrap; gap:10px; padding:14px; }
+.row-rule-controls > label { flex:1; min-width:145px; display:flex; flex-direction:column; gap:7px; }
+.row-rule-controls > label > span, .row-rule-color > span { font-size:12px; color:#7b8da6; }
+.row-rule-controls .task-select-trigger.is-control { width:100%; }
+.row-rule-color { display:flex; flex-direction:column; gap:7px; }
+.row-rule-controls input:not([type=checkbox]) { min-height:34px; padding:6px 8px; font-size:13px; }
+.row-rules-empty { padding:28px 16px; margin-bottom:18px; text-align:center; border:1px dashed #e0d6f3; border-radius:10px; color:#8b6fb8; }
+.row-rules-empty h3 { margin:12px 0 6px; color:#596982; }
+.row-rules-empty p { font-size:13px; color:#8796ad; }
+.row-rules-form .helper { margin-top:15px; }
+.docs-screen .tab-actions { visibility:hidden; pointer-events:none; }
+.docs-workspace { display:flex; flex:1; min-height:0; margin:16px 0 18px; border:1px solid #e1e9f3; border-radius:12px; overflow:hidden; background:#fff; }
+.docs-sidebar { width:255px; min-width:210px; padding:14px; border-right:1px solid #e5ecf5; background:#fafbfe; display:flex; flex-direction:column; gap:12px; }
+.docs-sidebar > header, .docs-sidebar > header > div { display:flex; align-items:center; gap:8px; }
+.docs-sidebar > header { justify-content:space-between; color:#6c49a1; }
+.docs-sidebar > header strong { color:#344862; font-size:15px; }
+.docs-sidebar > header span { font-size:11px; background:#eee8fb; border-radius:4px; padding:1px 6px; }
+.docs-search { display:flex; align-items:center; gap:6px; padding:5px 8px; border:1px solid #e2e9f3; border-radius:7px; color:#95a3b7; background:#fff; }
+.docs-search input { width:100%; border:0 !important; padding:2px !important; font-size:12px; }
+.docs-sidebar nav { flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column; gap:5px; }
+.docs-sidebar nav > button { display:flex; align-items:flex-start; gap:9px; padding:10px 8px; border-radius:7px; text-align:left; color:#91a0b6; }
+.docs-sidebar nav > button.active { background:#eee7ff; color:#8b5cf6; }
+.docs-sidebar nav > button > span { min-width:0; }
+.docs-sidebar nav strong { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:13px; color:#4b5d78; font-weight:600; }
+.docs-sidebar nav small { display:block; font-size:11px; color:#91a0b6; margin-top:6px; line-height:1.4; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.docs-no-results { font-size:12px; color:#91a0b6; padding:10px 4px; line-height:1.7; }
+.docs-add { display:flex; align-items:center; gap:7px; color:#8b66b9; font-size:12px; padding:8px 4px; }
+.doc-editor { flex:1; min-width:0; display:flex; flex-direction:column; }
+.doc-editor-toolbar { display:flex; align-items:center; gap:12px; min-height:44px; padding:8px 16px; border-bottom:1px solid #eef2f8; font-size:12px; color:#92a1b7; }
+.doc-save-state { margin-left:auto; display:flex; align-items:center; gap:5px; color:#3b9e7e; }
+.doc-paper { display:flex; flex-direction:column; flex:1; min-height:0; padding:28px clamp(20px,4vw,70px) 12px; }
+.doc-paper-icon { color:#a583d6; margin-bottom:18px; }
+.focus-app input.doc-title { border:0 !important; padding:0 !important; border-radius:0; font-size:26px; font-weight:650; color:#263a57; width:100%; }
+.doc-updated { font-size:11px; color:#99a7bb; margin:10px 0 22px; }
+.focus-app textarea.doc-content { flex:1; min-height:150px; width:100%; border:0 !important; padding:0 !important; resize:none; background:transparent; font-size:var(--task-font); line-height:1.85; color:#4c607c; }
+.doc-word-count { font-size:11px; color:#a6b1c2; padding-top:14px; text-align:right; }
+.docs-empty { flex:1; min-width:0; padding:36px 20px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; color:#ae94ce; text-align:center; }
+.docs-empty h2 { color:#536882; font-size:20px; }
+.docs-empty p { color:#8d9eb5; font-size:13px; }
+@media(max-width:1300px) { .focus-app .task-details { width:360px; min-width:340px; } .focus-app .details-expanded .task-details { width:65%; } .focus-app .task-toolbar { gap:7px; } }
+@media(max-width:1200px) and (min-width:900px) { .focus-app { grid-template-columns:54px 190px minmax(0,1fr); } .focus-app .workspace-sidebar { width:190px; padding-left:9px; padding-right:9px; } }
+@media(max-width:899px) { .focus-app { grid-template-columns:1fr; } .focus-app .workspace-sidebar { width:224px; } .focus-app .main-content { padding:0 16px; } .focus-app .detail-title-input { font-size:21px !important; } .list-display-controls-host { margin-left:auto; } .docs-sidebar { width:215px; min-width:190px; } }
+@container workspace (max-width:650px) { .focus-app .tab-actions { position:static; } }
+@media(max-width:600px) { .focus-app .main-content { padding:0 12px; } .focus-app .page-heading h1 { font-size:20px; } .focus-app .view-tabs { gap:15px; } .focus-app .view-tabs button { font-size:12px; } .focus-app .task-toolbar { padding:9px 0; } .focus-app .filter-controls { width:100%; } .focus-app .search-box { margin-left:0; max-width:none; } .row-rule-controls > label { min-width:100%; } .docs-workspace { flex-direction:column; overflow:auto; } .docs-sidebar { width:100%; min-width:0; border-right:0; border-bottom:1px solid #e5ecf5; max-height:220px; flex-shrink:0; padding:10px; } .docs-sidebar nav { max-height:100px; flex:none; } .doc-editor { min-height:440px; flex:none; } .doc-paper { padding:20px; } .focus-app input.doc-title { font-size:22px; } .column-menu-panel { right:0; width:calc(100vw - 24px); } .column-option > label { font-size:12px; } .column-option { gap:3px; } .column-option .column-width-input { width:53px; } .column-option .icon-button.tiny { min-width:21px; width:21px; } }

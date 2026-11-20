@@ -1,0 +1,16 @@
+import {createRequire} from 'node:module';
+import {createWorkspace,STORAGE_KEY} from '../lib/model.ts';
+import {columnStorageKey} from '../lib/column-preferences.ts';
+const {chromium}=createRequire(import.meta.url)(process.env.MYNOTE_PLAYWRIGHT||'playwright');
+const browser=await chromium.launch({channel:'msedge',headless:true});
+const context=await browser.newContext({viewport:{width:1741,height:830},locale:'vi-VN',reducedMotion:'reduce'});
+const data=createWorkspace(),now=new Date().toISOString();
+data.projects=[{id:'mlc',name:'MLC',description:'',icon:'rocket',color:'#7c3aed',fields:[{id:'pmis',name:'PMIS',type:'checkbox',options:[],rules:[]},{id:'category',name:'Hạng mục',type:'select',options:['Báo cáo','EFMS'],rules:[{operator:'eq',value:'Báo cáo',color:'#facc15'},{operator:'eq',value:'EFMS',color:'#2563eb'}]}],rowRules:[{id:'r',field:'field:pmis',operator:'eq',value:'true',color:'#7c3aed',enabled:true}],docs:[{id:'d',title:'MLC — Ghi chú dự án',content:'Nội dung cuộc họp\n\n• Rà soát báo cáo thuế GTGT TT80.\n• Đánh dấu PMIS cho các công việc cần theo dõi.\n• Cập nhật hướng dẫn sử dụng EFMS.\n\nCác quyết định và nội dung trao đổi được lưu lại cùng dự án.',createdAt:now,updatedAt:now}]},{id:'kimsteel',name:'KIMSTEEL',description:'',icon:'briefcase',color:'#10b981',fields:[]}];
+data.statusColors={inbox:'#64748b',doing:'#2563eb',done:'#059669'};
+data.tasks=[{id:'a',projectId:'mlc',title:'Báo cáo tờ khai thuế GTGT TT80: chỉ tiêu 38 lấy số những hóa đơn kê khai trễ vào tháng này',status:'inbox',priority:'low',description:'',due:'2026-12-11',values:{pmis:false,category:'Báo cáo'},createdAt:now},{id:'b',projectId:'mlc',title:'Làm lại HDSD dạng web EFMS',status:'done',priority:'medium',description:'',due:'2026-12-11',values:{pmis:false,category:'EFMS'},createdAt:now}];
+await context.addInitScript(({data,key,columns})=>{localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('mynote.focus.preferences',JSON.stringify({view:'list',textScale:'small'}));localStorage.setItem(columns,JSON.stringify({widths:{name:445,'field:pmis':84,status:126,priority:118,due:124,'field:category':112},hidden:[],order:['name','field:pmis','status','priority','due','field:category']}));},{data,key:STORAGE_KEY,columns:columnStorageKey('project:mlc')});
+const page=await context.newPage();await page.goto(process.env.MYNOTE_URL||'http://127.0.0.1:1420/',{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
+await page.screenshot({path:'outputs/ktasks-preview.png'});
+await page.locator('[data-task-id="a"]').getByRole('checkbox',{name:'PMIS',exact:true}).check();await page.screenshot({path:'outputs/ktasks-row-preview.png'});
+await page.getByRole('tab',{name:'Docs',exact:true}).click();await page.screenshot({path:'outputs/ktasks-docs-preview.png'});
+await browser.close();console.log('Captured KTASKS reference, conditional row color and Docs.');

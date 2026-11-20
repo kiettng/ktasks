@@ -1,0 +1,78 @@
+/* Stronger labels and direct task editing in the single List view. */
+:root { --control-accent:#6d28d9; --control-accent-ink:#5b21b6; --control-soft:#ede5ff; --control-text:#1e2435; --control-muted:#626b80; }
+.workspace-brand-icon { background:#6d28d9; }
+.workspace-side-nav button.active, .workspace-sidebar .project-switcher nav button.active { background:#e9ddff; color:#5220ab; font-weight:650; }
+.workspace-sidebar .project-switcher nav button.active { box-shadow:inset 3px 0 #7c3aed; }
+.workspace-rail button.active { background:#453467; }
+.workspace-rail button.active svg { color:#e1ceff; }
+.focus-add-button, .button.primary { background:#6d28d9; color:white; }
+.focus-add-button:hover, .button.primary:hover { background:#5b21b6; }
+.view-tabs button.active { color:#6524c8; border-bottom-color:#7c3aed; }
+.filter-chip { color:#6524c8; border-color:#ddc8ff; background:#f0e8ff; }
+.filter-chip.is-neutral { color:#626a7c; border-color:#dce0eb; }
+.hierarchy-task-title { color:#282e40; font-weight:500; }
+.hierarchy-task-row.is-selected td { background:#ede4ff; }
+.hierarchy-table .status-badge, .custom-value.colored, .group-status-label, .colored-field-input,
+.detail-properties select.detail-status-chip, .detail-properties select.detail-priority-chip {
+  background:var(--badge-fill) !important; color:var(--badge-ink) !important;
+}
+.hierarchy-table .status-badge { font-weight:600; min-height:25px; min-width:100px; font-size:11px; }
+.hierarchy-table .status-badge i, .group-status-label i { background:currentColor !important; }
+.custom-value.colored { font-weight:550; }
+.group-status-label { font-size:10px; padding:5px 9px; font-weight:700; }
+.inline-edit-title { color:#847592; min-width:24px; min-height:26px; opacity:.55; }
+.hierarchy-task-row:hover .inline-edit-title, .inline-edit-title:focus-visible { opacity:1; color:#6d28d9; }
+.hierarchy-task-name .inline-task-title-editor { flex:1; min-width:60px; width:100%; padding:5px 7px !important; border:1px solid #a887e8 !important; border-radius:4px; color:#242939; background:white; font-size:13px; }
+.inline-priority { position:relative; display:inline-flex; align-items:center; min-width:80px; width:100%; max-width:98px; min-height:25px; border-radius:4px; gap:4px; padding:3px 6px; }
+.inline-priority svg { flex-shrink:0; }
+.inline-priority select { appearance:none; min-width:0; width:100%; border:0 !important; background:transparent !important; color:inherit !important; font-size:10px; padding:0 !important; cursor:pointer; }
+.inline-priority option, .quick-task-form option { color:#252a3b; background:#fff; }
+.inline-due-value { display:flex; min-height:28px; align-items:center; border-radius:4px; padding:3px 1px; }
+.inline-due-value:hover { background:#f1eaff; }
+.hierarchy-table .inline-due-editor { width:100%; min-width:98px; font-size:10px; padding:3px !important; border:1px solid #b9a3e5 !important; border-radius:4px; }
+.hierarchy-table td > select { width:100%; border:1px solid transparent; border-radius:4px; padding:4px 7px; font-size:11px; color:#555e72; background:#f0f2f7; cursor:pointer; }
+.hierarchy-table td > select:hover { border-color:#bca6e9; }
+.hierarchy-cell-editor input, .hierarchy-cell-editor select { min-height:28px; }
+.hierarchy-cell-value:hover { background:#f2ebff; border-radius:4px; }
+.quick-task-form { margin:9px 0 18px; padding:16px 18px; border:1px solid #c6a9f3; border-radius:9px; background:#faf7ff; box-shadow:0 3px 12px #6425b509; }
+.quick-task-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; color:#6423bd; margin-bottom:14px; }
+.quick-task-heading > span { display:flex; align-items:center; gap:7px; font-size:12px; font-weight:650; }
+.quick-title { display:block; margin:0 0 12px; }
+.quick-title > span { display:block; margin-bottom:6px; color:#656b7b; font-size:11px; }
+.quick-title input { width:100%; font-size:15px !important; padding:10px 11px !important; border:1px solid #d7c6ed !important; border-radius:6px; background:#fff !important; color:#282a3a; }
+.quick-task-properties { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:12px; }
+.quick-task-properties > label { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.quick-task-properties > label > span { color:#6b7082; font-size:10px; }
+.quick-task-properties input:not([type=checkbox]), .quick-task-properties select { width:100%; min-width:0; min-height:32px; padding:6px 8px !important; font-size:12px; border:1px solid #e0d7ef; border-radius:5px; background:#fff; color:#41465a; }
+.quick-task-properties select[style] { background:var(--badge-fill) !important; color:var(--badge-ink) !important; }
+.quick-task-footer { display:flex; align-items:center; gap:9px; padding-top:15px; margin-top:14px; border-top:1px solid #e8ddf6; flex-wrap:wrap; }
+.quick-task-footer .button { min-height:31px; padding:6px 11px; font-size:11px; border-radius:5px; }
+.quick-advanced { display:flex; align-items:center; gap:5px; color:#76568e; font-size:10px; margin-right:auto; }
+.quick-advanced:hover { color:#6520b5; }
+.quick-task-hint { font-size:9px; color:#8a8097; }
+.dropdown-options-editor { padding:0; border:0; margin:18px 0 23px; min-width:0; }
+.dropdown-options-editor legend { display:flex; align-items:center; gap:12px; font-size:12px; color:#414a60; font-weight:600; }
+.dropdown-options-editor legend > span { font-size:10px; color:#939aac; font-weight:400; }
+.dropdown-options-editor .helper { margin:7px 0 12px; color:#7a8294; font-size:11px; }
+.dropdown-option-list { display:flex; flex-direction:column; gap:7px; }
+.dropdown-option-row { display:flex; align-items:center; gap:8px; border:1px solid #dfe3ee; padding:6px 7px; border-radius:6px; background:white; min-width:0; }
+.dropdown-option-row:focus-within { border-color:#a88bd6; box-shadow:0 0 0 2px #eae0ff; }
+.dropdown-option-row input[type=color] { width:24px; height:24px; min-width:24px; border:0; padding:0; background:transparent; cursor:pointer; }
+.dropdown-option-row input[type=color]::-webkit-color-swatch-wrapper { padding:2px; }
+.dropdown-option-row input[type=color]::-webkit-color-swatch { border-radius:50%; border:1px solid #00000015; }
+.dropdown-option-row input:not([type=color]) { flex:1; width:100%; min-width:0; border:0 !important; padding:3px 2px !important; font-size:12px; color:#40485c; background:transparent !important; box-shadow:none !important; }
+.dropdown-option-preview { display:grid; place-items:center; min-width:27px; height:23px; border-radius:4px; font-size:10px; font-weight:600; }
+.dropdown-option-row .icon-button { color:#9b9fac; }
+.new-option { margin-top:9px; border-style:dashed; background:#fcfbff; }
+.option-add-button { display:flex; align-items:center; gap:3px; border:0; background:#eee4ff; color:#6c2bb6; font-size:11px; padding:5px 8px; border-radius:4px; white-space:nowrap; }
+.option-add-button:disabled { opacity:.5; }
+.advanced-color-rules { margin:15px 0 18px; padding-top:12px; border-top:1px solid #e7e9ef; }
+.advanced-color-rules summary { cursor:pointer; font-size:11px; color:#7c8296; margin-bottom:14px; }
+.advanced-color-rules .section-heading h3 { font-size:12px; }
+.field-list-row.selected { background:#ede4ff; }
+.field-list-row.selected > button { color:#5b21b6; }
+.modal-head h2, .field > span, .field-settings .section-heading h3 { color:#424b62; }
+.form-footer { background:#fcfaff; }
+.modal::backdrop, .drawer::backdrop { background:#21132e50; }
+@container workspace (max-width:600px) { .quick-task-properties { grid-template-columns:repeat(2,minmax(0,1fr)); } .quick-task-hint { display:none; } .quick-task-form { padding:13px; } }
+@media(max-width:600px) { .quick-task-properties { grid-template-columns:1fr; } .quick-task-properties input:not([type=checkbox]), .quick-task-properties select, .quick-title input { font-size:16px !important; } .quick-task-footer { gap:8px; } .quick-advanced { width:100%; margin-bottom:5px; } .dropdown-option-row { gap:5px; } }
