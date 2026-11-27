@@ -1,3 +1,4 @@
+import { isRichText, type RichTextDocument } from './rich-text.ts';
 export type Status = 'inbox' | 'doing' | 'done';
 export type Priority = 'high' | 'medium' | 'low';
 export type FieldType = 'text' | 'number' | 'date' | 'select' | 'checkbox';
@@ -6,10 +7,11 @@ export type Rule = { operator: 'eq' | 'contains' | 'gt' | 'lt'; value: string; c
 export type Field = { id: string; name: string; type: FieldType; options: string[]; rules: Rule[] };
 export const PROJECT_ICONS = ['folder', 'globe', 'briefcase', 'code', 'book', 'home', 'heart', 'target', 'palette', 'rocket', 'bag', 'graduation'] as const;
 export type ProjectIconName = typeof PROJECT_ICONS[number];
-export type ProjectDoc = { id: string; title: string; content: string; createdAt: string; updatedAt: string };
+export type DocSection = { id: string; name: string };
+export type ProjectDoc = { id: string; title: string; content: string; createdAt: string; updatedAt: string; sectionId?: string; richText?: RichTextDocument };
 export type RowOperator = 'eq' | 'neq' | 'contains' | 'gt' | 'lt' | 'empty' | 'notEmpty';
 export type RowRule = { id: string; field: string; operator: RowOperator; value: string; color: string; enabled: boolean };
-export type Project = { id: string; name: string; description: string; color: string; icon?: ProjectIconName; fields: Field[]; docs?: ProjectDoc[]; rowRules?: RowRule[] };
+export type Project = { id: string; name: string; description: string; color: string; icon?: ProjectIconName; fields: Field[]; docs?: ProjectDoc[]; docSections?: DocSection[]; docsInitialized?: boolean; rowRules?: RowRule[] };
 export type Subtask = { id: string; title: string; done: boolean };
 export type Task = { id: string; projectId: string; title: string; description: string; status: Status; priority: Priority; due: string; values: Record<string, Value>; createdAt: string; subtasks?: Subtask[] };
 export type Workspace = { version: 1; projects: Project[]; tasks: Task[]; statusColors: Record<Status, string>; priorityColors?: Record<Priority, string>; demo: boolean };
@@ -61,14 +63,14 @@ export function createWorkspace(): Workspace {
     ['personal', 'Sắp xếp lại không gian làm việc', 'inbox', 'low', 2],
     ['personal', 'Lên lịch tập luyện trong tuần', 'done', 'medium', -1],
   ];
-  return { version: 1, projects, tasks: rows.map<Task>(([projectId, title, status, priority, offset, category], index) => ({ id: `sample-${index}`, projectId, title, status, priority, due: relativeDate(offset), description: '', values: (category ? { category } : {}) as Record<string, Value>, createdAt: new Date(Date.now() - index * 1000).toISOString() })), statusColors: { inbox: '#63716c', doing: '#3478c7', done: '#278265' }, demo: true };
+  return { version: 1, projects, tasks: rows.map<Task>(([projectId, title, status, priority, offset, category], index) => ({ id: `sample-${index}`, projectId, title, status, priority, due: relativeDate(offset), description: '', values: (category ? { category } : {}) as Record<string, Value>, createdAt: new Date(Date.now() - index * 1000).toISOString() })), statusColors: { inbox: '#94a3b8', doing: '#2563eb', done: '#15803d' }, demo: true };
 }
 function record(value: unknown): value is Record<string, unknown> { return !!value && typeof value === 'object' && !Array.isArray(value); }
 function validDate(value: unknown): value is string { return typeof value === 'string' && (value === '' || (/^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value)); }
 function color(value: unknown): value is string { return typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value); }
 function text(value: unknown, max = 10000): value is string { return typeof value === 'string' && value.length <= max; }
 export function parseWorkspace(input: unknown): Workspace {
-  const fail = () => { throw new Error('Bản sao lưu không đúng định dạng KTASKS hoặc chứa dữ liệu không hợp lệ.'); };
+  const fail = () => { throw new Error('Bản sao lưu không đúng định dạng KTask hoặc chứa dữ liệu không hợp lệ.'); };
   if (!record(input) || input.version !== 1 || !Array.isArray(input.projects) || !Array.isArray(input.tasks) || !record(input.statusColors) || typeof input.demo !== 'boolean') return fail();
   if (input.projects.length > 500 || input.tasks.length > 50000 || !STATUSES.every(s => color((input.statusColors as Record<string, unknown>)[s.id]))) return fail();
   if (input.priorityColors !== undefined && (!record(input.priorityColors) || !PRIORITIES.every(p => color((input.priorityColors as Record<string, unknown>)[p.id])))) return fail();
@@ -85,11 +87,22 @@ export function parseWorkspace(input: unknown): Workspace {
       fieldIds.add(f.id);
       for (const r of f.rules) if (!record(r) || !['eq', 'contains', 'gt', 'lt'].includes(String(r.operator)) || !text(r.value, 100) || !color(r.color)) return fail();
     }
+    const sectionIds = new Set<string>();
+    if (p.docSections !== undefined) {
+      if (!Array.isArray(p.docSections) || p.docSections.length > 100) return fail();
+      for (const section of p.docSections) {
+        if (!record(section) || !text(section.id,100) || !section.id || sectionIds.has(section.id) || !text(section.name,100) || !section.name.trim()) return fail();
+        sectionIds.add(section.id);
+      }
+    }
+    if (p.docsInitialized !== undefined && typeof p.docsInitialized !== 'boolean') return fail();
     if (p.docs !== undefined) {
       if (!Array.isArray(p.docs) || p.docs.length > 200) return fail();
       const docIds = new Set<string>();
       for (const doc of p.docs) {
         if (!record(doc) || !text(doc.id,100) || !doc.id || docIds.has(doc.id) || !text(doc.title,200) || !text(doc.content,100000) || !text(doc.createdAt,40) || !text(doc.updatedAt,40) || Number.isNaN(Date.parse(doc.createdAt)) || Number.isNaN(Date.parse(doc.updatedAt))) return fail();
+        if (doc.sectionId !== undefined && (typeof doc.sectionId !== 'string' || !sectionIds.has(doc.sectionId))) return fail();
+        if (doc.richText !== undefined && !isRichText(doc.richText)) return fail();
         docIds.add(doc.id);
       }
     }

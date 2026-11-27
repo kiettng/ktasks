@@ -1,3 +1,13 @@
+# KTask 1.6.0 — 27/11/2026
+
+- Tên hiển thị KTask, logo tick trắng trên nền xanh, sidebar navy và không gian làm việc trắng theo mẫu đã chọn.
+- Nhãn màu đậm, chữ task 16px, thanh công cụ gọn; giữ chỉnh cột, sort/group, word wrap, tô màu hàng và subtask ngay dưới task.
+- Docs lên cùng cấp với Công việc ở sidebar. Mỗi dự án tự có một sổ ghi chú với mục Chung và trang Tổng quan; ghi chú cũ được giữ nguyên trong mục Chung.
+- Sắp xếp ghi chú theo dự án → mục → trang; thêm/đổi tên mục, thêm/nhân bản/chuyển/xóa trang và tìm toàn bộ Docs.
+- Trình soạn thảo hỗ trợ heading 1–6, font/cỡ chữ, đậm/nghiêng/gạch chân/gạch ngang, màu/tô sáng, danh sách/checklist, căn lề/thụt dòng, trích dẫn, code, liên kết, bảng và ảnh nhúng offline.
+- Nội dung có cấu trúc được xác thực trước khi lưu/khôi phục; ảnh được tối ưu trước khi nhúng. Đóng Windows chờ ảnh và ghi SQLite hoàn tất.
+- Giữ app identifier, tên SQLite, workspace version và khóa lưu trữ để cập nhật từ các bản trước.
+
 # KTASKS 1.5.0 — 14/11/2026
 
 - Đổi tên phần mềm thành KTASKS, giữ định danh cài đặt và dữ liệu hiện tại.

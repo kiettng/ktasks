@@ -1,4 +1,5 @@
 import { createWorkspace, parseWorkspace, STORAGE_KEY, type Workspace } from './model.ts';
+import { MAX_WORKSPACE_BYTES } from './rich-text.ts';
 export interface StoredSnapshot { json: string | null; revision: number; databasePath: string }
 export interface WorkspaceDriver {
   read(): Promise<StoredSnapshot>;
@@ -26,6 +27,7 @@ export class WorkspaceRepository {
   }
   save(data: Workspace): Promise<string> {
     const json = JSON.stringify(parseWorkspace(data));
+    if (new TextEncoder().encode(json).length > MAX_WORKSPACE_BYTES) throw new Error('Dữ liệu vượt quá 15 MB. Hãy giảm số ảnh hoặc trang ghi chú.');
     const operation = this.tail.catch(() => {}).then(async () => {
       this.revision = await this.driver.write(json, this.revision);
       this.rawSnapshot = json;

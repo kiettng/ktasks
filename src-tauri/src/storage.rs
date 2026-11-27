@@ -50,7 +50,7 @@ fn validate_payload(json: &str) -> Result<(), String> {
         || !value.get("tasks").is_some_and(|v|v.is_array())
         || !value.get("statusColors").is_some_and(|v|v.is_object())
         || !value.get("demo").is_some_and(|v|v.is_boolean()) {
-        return Err("Dữ liệu không đúng định dạng KTASKS.".into());
+        return Err("Dữ liệu không đúng định dạng KTask.".into());
     }
     Ok(())
 }

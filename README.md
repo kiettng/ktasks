@@ -1,13 +1,13 @@
-# KTASKS
+# KTask
 
 Ứng dụng quản lý dự án và công việc cá nhân bằng tiếng Việt. Bản Windows hoạt động offline với Tauri 2 và SQLite; bản web cục bộ lưu dữ liệu trong trình duyệt.
 
-## Tải bản Windows 1.5.0
+## Tải bản Windows 1.6.0
 
-[Tải KTASKS tại GitHub Releases](https://github.com/kiettng/ktasks/releases/latest).
+[Tải KTask tại GitHub Releases](https://github.com/kiettng/ktasks/releases/latest).
 
-- **KTASKS-Setup.exe**: bộ cài Windows 10/11 x64, kèm WebView2 offline.
-- **KTASKS.exe**: chạy trực tiếp trên máy đã có WebView2.
+- **KTask-Setup.exe**: bộ cài Windows 10/11 x64, kèm WebView2 offline.
+- **KTask.exe**: chạy trực tiếp trên máy đã có WebView2.
 - **SHA256SUMS.txt**: đối chiếu checksum các file tải về.
 
 Xem [hướng dẫn Windows](docs/HUONG-DAN-WINDOWS.md) để cài đặt, cập nhật từ MYNOTE/MYTASK và sao lưu dữ liệu. Bộ cài chưa ký chứng thư phát hành.
@@ -19,7 +19,8 @@ Xem [hướng dẫn Windows](docs/HUONG-DAN-WINDOWS.md) để cài đặt, cập
 - Icon và màu dự án; trường text, number, date, dropdown và checkbox.
 - Màu dropdown/ưu tiên, độ rộng/vị trí/ẩn hiện cột, cỡ chữ và word wrap từng cột text.
 - Tô màu cả hàng theo điều kiện; checkbox canh giữa.
-- Tab Docs lưu ghi chú theo dự án; tự lưu khi nhập và đóng ứng dụng.
+- Docs ở sidebar: mỗi dự án có một sổ, chia mục và trang; tự lưu khi nhập và đóng ứng dụng.
+- Soạn ghi chú có heading, font/cỡ chữ, màu/tô sáng, danh sách/checklist, căn lề/thụt dòng, liên kết, bảng và ảnh nhúng offline.
 - Xuất/nhập JSON, xác thực bản sao lưu và hoàn tác xóa.
 
 [Hướng dẫn sử dụng](docs/HUONG-DAN.md) · [Thay đổi phiên bản](CHANGELOG.md) · [Cấu trúc dự án](docs/PROJECT-STRUCTURE.md)
@@ -55,6 +56,6 @@ Kết quả build ở `outputs/release`; ZIP mã nguồn ở `outputs/ktasks-sou
 
 `pnpm test` chạy kiểm thử model, lưu trữ, định dạng màu, Docs và cấu hình cột. Các script browser/native trong `tests/` dùng Playwright; đặt `MYNOTE_PLAYWRIGHT` nếu package nằm ngoài project. Phiên native QA dùng hồ sơ SQLite/WebView2 tạm riêng.
 
-[Kết quả kiểm thử 1.5.0](docs/testing/TEST-RESULTS.md) · [Kiểm tra sau tổ chức repo](docs/testing/REPOSITORY-CHECKS.md)
+[Kết quả kiểm thử 1.6.0](docs/testing/KTASK-1.6.0.md) · [Thiết kế 1.6](docs/design-system/ktask-1.6.md) · [Kiểm tra sau tổ chức repo](docs/testing/REPOSITORY-CHECKS.md)
 
 Dữ liệu cá nhân, bản sao lưu, toolchain, cache và bộ cài được giữ ngoài lịch sử Git. Định danh ứng dụng, tên SQLite và các khóa lưu trữ cũ được giữ để cập nhật từ MYNOTE/MYTASK.

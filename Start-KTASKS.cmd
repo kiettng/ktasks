@@ -8,7 +8,7 @@ if not exist "node_modules\vinext\dist\cli.js" (
   pause
   exit /b 1
 )
-echo KTASKS: http://127.0.0.1:5173
+echo KTask: http://127.0.0.1:5173
 echo Keep this window open. Press Ctrl+C to stop the website.
 node scripts\run-framework.mjs dev --host 127.0.0.1
 if errorlevel 1 pause

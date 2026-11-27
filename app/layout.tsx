@@ -8,7 +8,7 @@ import "./inline-workspace.css";
 import "./comfortable-workspace.css";
 
 export const metadata: Metadata = {
-  title: "KTASKS — Không gian để tập trung",
+  title: "KTask — Quản lý công việc",
   description: "Quản lý dự án và công việc cá nhân. Gọn gàng, linh hoạt, trên một màn hình.",
   icons: {
     icon: "/favicon.svg",
@@ -31,3 +31,5 @@ export default function RootLayout({
 import "./flexible-workspace.css";
 
 import "./ktasks-workspace.css";
+
+import "./precise-workspace.css";

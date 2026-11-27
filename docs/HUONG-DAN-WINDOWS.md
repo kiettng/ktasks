@@ -1,23 +1,23 @@
-# KTASKS cho Windows
+# KTask cho Windows
 
-Bản 1.5 đổi tên từ MYTASK thành KTASKS. Có giao diện mới, Docs tự lưu, word wrap theo cột, tô màu hàng theo điều kiện và checkbox canh giữa.
+Bản 1.6 dùng tên KTask, logo tick xanh và sidebar navy. Docs có sổ theo dự án, mục/trang và trình soạn thảo có định dạng. Giữ word wrap theo cột, tô màu hàng theo điều kiện và checkbox canh giữa.
 
 ## Cài đặt và mở ứng dụng
 
-1. Mở **KTASKS-Setup.exe** từ [GitHub Releases](https://github.com/kiettng/ktasks/releases/latest) hoặc thư mục `releases/1.5.0` bên cạnh mã nguồn.
-2. Chọn tiếng Việt hoặc English, làm theo trình cài đặt rồi mở KTASKS từ Start Menu.
-3. KTASKS chạy trực tiếp trên máy, không cần mở trình duyệt, máy chủ, Netlify hay Supabase. Máy sử dụng không cần cài Node.js hoặc Rust.
+1. Mở **KTask-Setup.exe** từ [GitHub Releases](https://github.com/kiettng/ktasks/releases/latest) hoặc thư mục `releases/1.6.0` bên cạnh mã nguồn.
+2. Chọn tiếng Việt hoặc English, làm theo trình cài đặt rồi mở KTask từ Start Menu.
+3. KTask chạy trực tiếp trên máy, không cần mở trình duyệt, máy chủ, Netlify hay Supabase. Máy sử dụng không cần cài Node.js hoặc Rust.
 
 Bộ cài dành cho **Windows 10/11 x64**, cài cho tài khoản hiện tại. Có kèm bộ cài Microsoft WebView2 để dùng cả khi không có Internet. File chưa ký chứng thư phát hành; Windows có thể yêu cầu xác nhận khi mở.
 
-`KTASKS.exe` là file chạy trực tiếp để thử nhanh trên máy đã có WebView2. Khi dùng lâu dài hoặc chuyển sang máy khác, nên dùng `KTASKS-Setup.exe`.
+`KTask.exe` là file chạy trực tiếp để thử nhanh trên máy đã có WebView2. Khi dùng lâu dài hoặc chuyển sang máy khác, nên dùng `KTask-Setup.exe`.
 
-## Cập nhật từ MYNOTE 1.0–1.3 hoặc MYTASK 1.4
+## Cập nhật từ MYNOTE, MYTASK hoặc KTASKS 1.5
 
 1. Trong bản đang dùng, xuất một bản sao lưu JSON.
-2. Đóng cửa sổ MYNOTE/MYTASK/KTASKS đang chạy.
-3. Mở bộ cài KTASKS 1.5 và cài cập nhật vào thư mục hiện tại. Không cần tự gỡ bản cũ trước. Giữ dữ liệu nếu trình cài đặt hỏi lựa chọn xóa dữ liệu.
-4. Mở KTASKS. Bản 1.5 dùng cùng định danh ứng dụng, đường dẫn SQLite và định dạng dữ liệu của các bản trước nên đọc lại dự án, công việc và subtask hiện có.
+2. Đóng cửa sổ MYNOTE/MYTASK/KTask đang chạy.
+3. Mở bộ cài KTask 1.6 và cài cập nhật vào thư mục hiện tại. Không cần tự gỡ bản cũ trước. Giữ dữ liệu nếu trình cài đặt hỏi lựa chọn xóa dữ liệu.
+4. Mở KTask. Bản 1.6 dùng cùng định danh ứng dụng, đường dẫn SQLite và định dạng dữ liệu của các bản trước nên đọc lại dự án, công việc và subtask hiện có.
 
 Mở phần **Cài đặt & dữ liệu** bằng avatar ở góc phải hoặc mục **Sao lưu & dữ liệu** bên trái.
 
@@ -33,7 +33,7 @@ Giao diện và dữ liệu hoạt động offline; bản này chưa đồng b�
 
 ## Các tính năng mới
 
-- Tab **Docs** lưu ghi chú theo dự án; tự lưu cả khi đóng ứng dụng. Ghi chú có trong bản sao lưu JSON.
+- **Docs** ở sidebar lưu sổ riêng từng dự án, có mục và trang; tự lưu cả khi đóng ứng dụng. Trang hỗ trợ định dạng, checklist, bảng, liên kết và ảnh nhúng. Mọi nội dung có trong bản sao lưu JSON.
 - **Cột → biểu tượng Xuống dòng** bật/tắt word wrap riêng cho tên task hoặc cột text.
 - **Định dạng màu hàng** (biểu tượng thùng sơn cạnh Cột) chọn cột, điều kiện và màu. Quy tắc khớp đầu tiên được áp dụng.
 - Cỡ chữ, độ rộng/vị trí cột và word wrap là thiết lập riêng trên máy; Docs và quy tắc màu được lưu cùng dữ liệu dự án.
@@ -77,6 +77,6 @@ pnpm desktop:build
 pnpm desktop:test
 ```
 
-Build lần đầu cần Internet để tải thư viện Rust, công cụ NSIS và bộ cài WebView2. File cuối được chép vào `outputs/release/KTASKS-Setup.exe` và `outputs/release/KTASKS.exe`. Cargo build cache nằm tại `%USERPROFILE%\.mynote-build\target` để tránh giới hạn đường dẫn Windows. Script cũng nhận bộ công cụ Rust cục bộ trong `.tools` nếu có; thư mục này không đi kèm gói mã nguồn.
+Build lần đầu cần Internet để tải thư viện Rust, công cụ NSIS và bộ cài WebView2. File cuối được chép vào `outputs/release/KTask-Setup.exe` và `outputs/release/KTask.exe`. Cargo build cache nằm tại `%USERPROFILE%\.mynote-build\target` để tránh giới hạn đường dẫn Windows. Script cũng nhận bộ công cụ Rust cục bộ trong `.tools` nếu có; thư mục này không đi kèm gói mã nguồn.
 
 Frontend desktop là Vite tĩnh; Tauri chỉ cung cấp các lệnh đọc/ghi SQLite và hộp thoại sao lưu. Không cần cấu hình tài khoản cloud hay API key.

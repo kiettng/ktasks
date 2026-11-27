@@ -13,3 +13,5 @@ createRoot(document.getElementById('root')!).render(<Home />);
 import "../app/flexible-workspace.css";
 
 import "../app/ktasks-workspace.css";
+
+import "../app/precise-workspace.css";

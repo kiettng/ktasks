@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $projectPath = Split-Path -Parent $PSScriptRoot
 $destination = Join-Path $projectPath 'outputs\ktasks-source.zip'
 $sourceFolders = @('app','components','db','docs','desktop','drizzle','examples','hooks','lib','public','scripts','src-tauri','tests','vendor','worker')
-$rootNames = @('.gitignore','.npmrc','.gitattributes','CHANGELOG.md','cloudflare-env.d.ts','components.json','desktop.vite.config.ts','drizzle.config.ts','eslint.config.mjs','next.config.ts','package.json','pnpm-lock.yaml','pnpm-workspace.yaml','postcss.config.mjs','README.md','Start-KTASKS.cmd','tsconfig.json','vite.config.ts')
+$rootNames = @('.gitignore','.npmrc','.gitattributes','CHANGELOG.md','cloudflare-env.d.ts','components.json','desktop.vite.config.ts','design-qa.md','drizzle.config.ts','eslint.config.mjs','next.config.ts','package.json','pnpm-lock.yaml','pnpm-workspace.yaml','postcss.config.mjs','README.md','Start-KTASKS.cmd','tsconfig.json','vite.config.ts')
 $sourceFiles = @($rootNames | ForEach-Object { Get-Item -LiteralPath (Join-Path $projectPath $_) })
 foreach ($folderName in $sourceFolders) {
     $sourceFiles += Get-ChildItem -LiteralPath (Join-Path $projectPath $folderName) -File -Recurse |

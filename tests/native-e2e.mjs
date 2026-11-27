@@ -9,7 +9,7 @@ import { DatabaseSync } from 'node:sqlite';
 import assert from 'node:assert/strict';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.MYNOTE_PLAYWRIGHT || 'playwright');
-const executable = process.env.MYNOTE_EXE || resolve(existsSync('outputs/release/KTASKS.exe')?'outputs/release/KTASKS.exe':existsSync('outputs/release/MYTASK.exe')?'outputs/release/MYTASK.exe':'outputs/release/MYNOTE.exe');
+const executable = process.env.MYNOTE_EXE || resolve(existsSync('outputs/release/KTask.exe')?'outputs/release/KTask.exe':existsSync('outputs/release/KTASKS.exe')?'outputs/release/KTASKS.exe':existsSync('outputs/release/MYTASK.exe')?'outputs/release/MYTASK.exe':'outputs/release/MYNOTE.exe');
 const qaDirectory = mkdtempSync(join(tmpdir(), 'mynote-qa-'));
 if (!existsSync(executable)) throw new Error('Build the native executable first: ' + executable);
 mkdirSync('outputs', { recursive: true });

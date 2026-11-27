@@ -13,7 +13,7 @@ fn save_workspace(store: tauri::State<'_, Store>, json: String, expected_revisio
 async fn export_backup(json: String, suggested_name: String) -> Result<Option<String>,String> {
     if json.len()>MAX_BYTES { return Err("Bản sao lưu vượt quá 15 MB.".into()); }
     tauri::async_runtime::spawn_blocking(move || {
-        let selected=rfd::FileDialog::new().set_title("Xuất bản sao lưu KTASKS").add_filter("KTASKS JSON", &["json"]).set_file_name(&suggested_name).save_file();
+        let selected=rfd::FileDialog::new().set_title("Xuất bản sao lưu KTask").add_filter("KTask JSON", &["json"]).set_file_name(&suggested_name).save_file();
         if let Some(path)=selected {
             let nonce=std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_err(|e|e.to_string())?.as_nanos();
             let temporary=path.with_file_name(format!(".mynote-{}-{nonce}.tmp",std::process::id()));
@@ -29,7 +29,7 @@ async fn export_backup(json: String, suggested_name: String) -> Result<Option<St
 #[tauri::command]
 async fn import_backup() -> Result<Option<String>,String> {
     tauri::async_runtime::spawn_blocking(|| {
-        if let Some(path)=rfd::FileDialog::new().set_title("Nhập bản sao lưu KTASKS").add_filter("KTASKS JSON", &["json"]).pick_file() {
+        if let Some(path)=rfd::FileDialog::new().set_title("Nhập bản sao lưu KTask").add_filter("KTask JSON", &["json"]).pick_file() {
             if std::fs::metadata(&path).map_err(|e|e.to_string())?.len()>MAX_BYTES as u64 { return Err("Tệp quá lớn. Giới hạn 15 MB.".into()); }
             Ok(Some(std::fs::read_to_string(path).map_err(|e|e.to_string())?))
         } else { Ok(None) }
@@ -59,5 +59,5 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![read_workspace,save_workspace,export_backup,import_backup])
         .run(context);
-    if let Err(error)=result { rfd::MessageDialog::new().set_title("Không thể mở KTASKS").set_description(format!("Không thể mở ứng dụng hoặc dữ liệu SQLite. Dữ liệu không bị đặt lại.\n\n{error}")).set_level(rfd::MessageLevel::Error).show(); }
+    if let Err(error)=result { rfd::MessageDialog::new().set_title("Không thể mở KTask").set_description(format!("Không thể mở ứng dụng hoặc dữ liệu SQLite. Dữ liệu không bị đặt lại.\n\n{error}")).set_level(rfd::MessageLevel::Error).show(); }
 }

@@ -1,4 +1,4 @@
-# KTASKS 1.5
+# KTask 1.6
 
 Nếu dùng bản ứng dụng Windows, xem `HUONG-DAN-WINDOWS.md` để cài đặt và chuyển dữ liệu. Các hướng dẫn mở máy chủ và localStorage bên dưới dành cho bản website; các thao tác quản lý công việc dùng chung.
 
@@ -6,11 +6,11 @@ Nếu dùng bản ứng dụng Windows, xem `HUONG-DAN-WINDOWS.md` để cài đ
 
 Nhấp đúp **Start-KTASKS.cmd**, giữ cửa sổ chạy mở, rồi truy cập **http://127.0.0.1:5173**. Nếu website đã chạy, chỉ cần mở hoặc tải lại tab. Ctrl+C trong cửa sổ máy chủ để dừng.
 
-Mã nguồn ở thư mục `mynote` chứa tài liệu này. Đây là bản build hoàn chỉnh chạy cục bộ; chưa cấu hình hosting và cơ sở dữ liệu trực tuyến.
+Mã nguồn ở thư mục `ktasks`. Bản Windows chạy trực tiếp với SQLite; bản web cục bộ chưa cấu hình hosting và đồng bộ trực tuyến.
 
 ## Điều hướng
 
-- Sidebar bên trái: **Tổng quan**, **Công việc** (tất cả dự án), **Hôm nay** và danh sách dự án. Trên màn hình hẹp, nhấn nút menu góc trái để mở sidebar.
+- Sidebar bên trái: **Tổng quan**, **Công việc** (tất cả dự án), **Hôm nay**, **Docs** và danh sách dự án. Trên màn hình hẹp, nhấn nút menu góc trái để mở sidebar.
 - Chọn dự án trong sidebar; dấu + cạnh **Dự án của bạn** để tạo dự án mới. Mỗi dự án có icon/màu và số công việc.
 - Hai chế độ công việc **Danh sách / Board** dùng chung dữ liệu. Tab Bảng/Table đã được bỏ; lựa chọn Table cũ tự chuyển sang Danh sách. Tab **Tổng quan** trong dự án hiển thị thống kê riêng của dự án.
 - Danh sách nhóm theo Đang làm, Tiếp nhận, Hoàn thành; nhấn tên nhóm để thu gọn hoặc mở ra.
@@ -42,10 +42,14 @@ Mã nguồn ở thư mục `mynote` chứa tài liệu này. Đây là bản bui
 
 ## Docs — ghi chú dự án
 
-- Chọn dự án rồi mở tab **Docs**. Nhấn **Tạo ghi chú** hoặc dấu + để tạo ghi chú mới.
-- Sửa tiêu đề/nội dung trực tiếp; dữ liệu tự lưu. Dùng ô Tìm ghi chú để lọc theo nội dung.
-- Ghi chú thuộc dự án đang chọn. Ở Công việc chung, Docs tổng hợp các dự án và cho chọn dự án khi thêm mới.
-- Xóa ghi chú có xác nhận và có thể **Hoàn tác**. Ghi chú được lưu trong SQLite/bản sao lưu JSON cùng dự án.
+- Mở **Docs** trên sidebar. Mỗi dự án hiện có hoặc mới tạo tự có một sổ, với mục **Chung** và trang **Tổng quan** ban đầu. Ghi chú bản cũ được giữ nguyên trong Chung.
+- Chọn dự án → mục → trang. **Thêm mục** để phân loại; bút cạnh tên mục để đổi tên. Xóa mục sẽ chuyển các trang sang một mục còn lại.
+- **Thêm trang** tạo ghi chú trong mục hiện tại. Sửa tiêu đề trực tiếp; menu **Mục của trang** chuyển sang mục khác trong cùng dự án. Có nút nhân bản, xóa và hoàn tác xóa trang.
+- Ribbon hỗ trợ heading 1–6, font/cỡ chữ, đậm/nghiêng/gạch chân/gạch ngang, màu chữ/tô sáng, danh sách, checklist, căn lề/thụt dòng, trích dẫn/code và đường phân cách.
+- **Liên kết** chấp nhận http/https/mailto. **Bảng 3 × 3** tạo bảng; đặt con trỏ vào bảng để thêm/xóa hàng, cột hoặc bảng. Kéo mép cột để chỉnh độ rộng.
+- **Ảnh** hoặc dán/kéo ảnh PNG, JPG, WebP vào trang; ảnh được tối ưu và nhúng offline. File đầu vào tối đa 8 MB/40 megapixel, cạnh dài tối đa 1400px sau tối ưu.
+- Ctrl+B/I/U định dạng, Ctrl+Z/Y hoàn tác/làm lại. Ô tìm hoặc Ctrl+K tìm toàn bộ tiêu đề/nội dung Docs theo dự án. Nút thu gọn cây giúp mở rộng vùng nhập liệu.
+- Nội dung tự lưu và có trong SQLite/JSON. Trang tối đa 100.000 ký tự, dữ liệu định dạng tối đa 4 MB; tổng workspace tối đa 15 MB. Bản web còn phụ thuộc dung lượng lưu trữ của trình duyệt. Dùng bản Windows cho nhiều ảnh/ghi chú.
 
 ## Word wrap và màu hàng theo điều kiện
 
@@ -140,4 +144,4 @@ pnpm test:e2e
 node tests/focus-preview.mjs
 ```
 
-Kiểm thử tạo browser context riêng, không sửa dữ liệu cá nhân. Font Plus Jakarta Sans được lưu trong project kèm giấy phép OFL, không cần tải font khi dùng website.
+Kiểm thử tạo browser context riêng, không sửa dữ liệu cá nhân. Giao diện 1.6 dùng Segoe UI/Arial có sẵn trên máy; tài nguyên cũ được giữ kèm giấy phép để phục vụ các bản thiết kế trước.
