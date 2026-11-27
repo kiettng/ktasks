@@ -26,8 +26,16 @@ export class WorkspaceRepository {
     return this.loading;
   }
   save(data: Workspace): Promise<string> {
-    const json = JSON.stringify(parseWorkspace(data));
-    if (new TextEncoder().encode(json).length > MAX_WORKSPACE_BYTES) throw new Error('Dữ liệu vượt quá 15 MB. Hãy giảm số ảnh hoặc trang ghi chú.');
+    let json: string;
+    try {
+      json = JSON.stringify(parseWorkspace(data));
+      if (new TextEncoder().encode(json).length > MAX_WORKSPACE_BYTES) throw new Error('Dữ liệu vượt quá 15 MB. Hãy giảm số ảnh hoặc trang ghi chú.');
+    } catch (error) {
+      // Validation failures must also block native close until a valid retry succeeds.
+      const failure = this.tail.catch(() => {}).then(() => { throw error; });
+      this.tail = failure;
+      return failure;
+    }
     const operation = this.tail.catch(() => {}).then(async () => {
       this.revision = await this.driver.write(json, this.revision);
       this.rawSnapshot = json;

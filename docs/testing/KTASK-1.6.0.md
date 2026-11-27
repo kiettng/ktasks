@@ -3,10 +3,10 @@
 ## Verified checks
 
 - TypeScript: passed. Targeted ESLint for changed application/editor/model modules: passed.
-- Current Node tests: 38 passed, 0 failed. Covers old backups, task/subtask/color/column compatibility, row-rule semantics, storage ordering, notebook migration and rich JSON round-trip/rejection.
+- Current Node tests: 39 passed, 0 failed. Covers old backups, task/subtask/color/column compatibility, row-rule semantics, storage ordering, notebook migration and rich JSON round-trip/rejection. Frontend validation and 15 MiB capacity errors remain visible to the native close flush and preserve the last valid snapshot until a valid retry succeeds.
 - The current installed Tiptap schema is exercised directly by a test. It verifies table `align` and link `title` defaults as well as font, color, highlight, checklist and embedded image attributes remain accepted by persistence validation.
 - Rust SQLite release tests: 3 passed, 0 failed, covering reopen, stale revision rejection, invalid payload protection and bounded history.
-- Desktop production frontend: passed; main JS 425.56 kB, lazily loaded Docs 496.34 kB before gzip. Web production build also passed. The web bundler warned that some Lucide exports could not use its optional import optimization and used ordinary imports.
+- Desktop production frontend: passed; main JS approximately 426 kB, lazily loaded Docs approximately 496 kB before gzip. Web production build also passed. The web bundler warned that some Lucide exports could not use its optional import optimization and used ordinary imports.
 
 ## Browser and visual verification
 
@@ -33,7 +33,7 @@ These are targeted 1.6 checks. Historical 1.5 browser/native scenario counts are
 
 ## Final installer
 
-Windows x64 NSIS build passed. KTask-Setup.exe is 301,236,510 bytes and includes the official offline WebView2 runtime; KTask.exe is 10,717,696 bytes. Both PE resources report KTask 1.6.0. A complete 7-Zip archive integrity test passed, and mynote.exe was extracted successfully from the installer. The bundled EXE and the native-tested EXE differ from the distributed standalone EXE only at offsets 8801424–8801426, Tauri's three-byte UNK/NSS bundle marker. All other bytes match. Release checksums are distributed in SHA256SUMS.txt.
+Windows x64 NSIS build includes the official offline WebView2 runtime. Both PE resources report KTask 1.6.0. A complete 7-Zip archive integrity test and bundled executable comparison are required before publication. Exact sizes and release checksums are distributed with SHA256SUMS.txt and the GitHub release asset metadata.
 
 ## Practical limits
 

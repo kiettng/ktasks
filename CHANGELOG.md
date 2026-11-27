@@ -6,6 +6,7 @@
 - Sắp xếp ghi chú theo dự án → mục → trang; thêm/đổi tên mục, thêm/nhân bản/chuyển/xóa trang và tìm toàn bộ Docs.
 - Trình soạn thảo hỗ trợ heading 1–6, font/cỡ chữ, đậm/nghiêng/gạch chân/gạch ngang, màu/tô sáng, danh sách/checklist, căn lề/thụt dòng, trích dẫn, code, liên kết, bảng và ảnh nhúng offline.
 - Nội dung có cấu trúc được xác thực trước khi lưu/khôi phục; ảnh được tối ưu trước khi nhúng. Đóng Windows chờ ảnh và ghi SQLite hoàn tất.
+- Lỗi xác thực hoặc vượt dung lượng tiếp tục chặn thao tác đóng, giữ bản lưu trước và cho phép thử lưu lại sau khi xử lý.
 - Giữ app identifier, tên SQLite, workspace version và khóa lưu trữ để cập nhật từ các bản trước.
 
 # KTASKS 1.5.0 — 14/11/2026

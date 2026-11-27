@@ -31,6 +31,22 @@ test('invalid existing JSON remains available for rescue export and is not repla
   assert.equal(repository.rawSnapshot, '{broken');
   assert.equal(writes, 0);
 });
+
+test('validation failures block close flush, preserve the last valid snapshot and recover on retry', async () => {
+  let writes=0;
+  const original=createWorkspace();const json=JSON.stringify(original);
+  const repository=new WorkspaceRepository({read:async()=>({json,revision:1,databasePath:'test.sqlite3'}),write:async()=>++writes+1});
+  await repository.load();
+  const invalid=structuredClone(original);invalid.projects[0].name='';
+  await assert.rejects(repository.save(invalid));await assert.rejects(repository.flush());
+  assert.equal(writes,0);assert.equal(repository.rawSnapshot,json);
+  const oversized=structuredClone(original);
+  const src='data:image/png;base64,'+'A'.repeat(1000000);
+  oversized.projects[0].docs=Array.from({length:16},(_,index)=>({id:'large'+index,title:'Large '+index,content:'',createdAt:'2026-11-27T00:00:00Z',updatedAt:'2026-11-27T00:00:00Z',richText:{type:'doc',content:[{type:'image',attrs:{src}}]}}));
+  await assert.rejects(repository.save(oversized),/15 MB/);await assert.rejects(repository.flush(),/15 MB/);
+  assert.equal(writes,0);assert.equal(repository.rawSnapshot,json);
+  await repository.save(original);await repository.flush();assert.equal(writes,1);
+});
 test('native round-trip keeps icon, colors, fields and subtasks', async () => {
   const data = createWorkspace(); data.projects[0].icon = 'rocket'; data.tasks[0].subtasks = [{ id: 'one', title: 'Offline', done: true }];
   const json = JSON.stringify(data);
