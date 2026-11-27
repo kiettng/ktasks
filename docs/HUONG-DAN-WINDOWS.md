@@ -42,7 +42,7 @@ Giao diện và dữ liệu hoạt động offline; bản này chưa đồng b�
 
 1. Mở bản website cũ bằng đúng trình duyệt và địa chỉ đã dùng, ví dụ `http://127.0.0.1:5173`.
 2. Vào **Cá nhân → Xuất sao lưu**, giữ file JSON tải về.
-3. Mở ứng dụng MYNOTE → **Cá nhân → Nhập sao lưu**, chọn file đó.
+3. Mở ứng dụng KTask → **Cá nhân → Nhập sao lưu**, chọn file đó.
 4. Xác nhận thay dữ liệu. Ứng dụng sẽ hỏi nơi lưu một bản sao của dữ liệu hiện tại trước khi khôi phục; chọn **Hủy** ở bước này sẽ giữ nguyên dữ liệu hiện tại.
 
 Dữ liệu website không tự chuyển sang ứng dụng và không bị xóa khi chuyển. Bản sao JSON chứa cả icon/màu dự án và công việc con.
@@ -53,7 +53,7 @@ Dữ liệu website không tự chuyển sang ứng dụng và không bị xóa 
 - **Nhập sao lưu**: chọn file `.json`, xác nhận và lưu bản sao hiện tại trước khi thay thế. File không hợp lệ bị từ chối.
 - **Dọn dữ liệu mẫu**: chỉ xóa các dự án mẫu; cần lưu bản sao trước khi tiếp tục.
 
-Khi cần sao chép trực tiếp cơ sở dữ liệu, đóng MYNOTE trước rồi sao chép cả thư mục dữ liệu. Không di chuyển hoặc xóa file SQLite trong lúc ứng dụng đang chạy.
+Khi cần sao chép trực tiếp cơ sở dữ liệu, đóng KTask trước rồi sao chép cả thư mục dữ liệu. Không di chuyển hoặc xóa file SQLite trong lúc ứng dụng đang chạy.
 
 Các thao tác quản lý công việc được mô tả trong `HUONG-DAN.md` và dùng giống nhau trên website và ứng dụng.
 
