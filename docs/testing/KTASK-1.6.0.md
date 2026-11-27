@@ -33,7 +33,7 @@ These are targeted 1.6 checks. Historical 1.5 browser/native scenario counts are
 
 ## Final installer
 
-Windows x64 NSIS build includes the official offline WebView2 runtime. Both PE resources report KTask 1.6.0. A complete 7-Zip archive integrity test and bundled executable comparison are required before publication. Exact sizes and release checksums are distributed with SHA256SUMS.txt and the GitHub release asset metadata.
+The final Windows x64 NSIS build passed and includes the official offline WebView2 runtime. KTask-Setup.exe is 301,242,101 bytes; KTask.exe is 10,717,696 bytes. Both PE resources report KTask 1.6.0. A complete 7-Zip archive integrity test passed, and the bundled mynote.exe was extracted successfully. Both the bundled and native-tested final executables differ from the standalone EXE only at offsets 8801456–8801458, Tauri's three-byte UNK/NSS marker; all other bytes match. The final native build reopened the prior QA notes and committed subsequent valid rich edits. Release checksums are distributed with SHA256SUMS.txt.
 
 ## Practical limits
 
