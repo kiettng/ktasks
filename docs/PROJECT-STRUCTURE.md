@@ -28,7 +28,8 @@ README và CHANGELOG nằm ở gốc để đọc trên GitHub. Các file cấu 
 ```text
 D:\Personal Project\MYTASK\
 ├── ktasks/           Repository mã nguồn chính
-├── releases/1.6.0/   Bộ cài, EXE, ZIP mã nguồn và checksum
+├── releases/1.7.0/   Bộ cài, EXE, ZIP mã nguồn và checksum hiện tại
+├── releases/1.6.0/   Bản phát hành trước được giữ nguyên
 ├── backups/          Bản sao lưu dữ liệu cá nhân
 ├── archive/          Project và bản phát hành cũ
 ├── logs/             Biên bản di chuyển, đối chiếu file

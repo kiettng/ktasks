@@ -23,7 +23,11 @@ export class WorkspaceRepository {
       this.rawSnapshot = snapshot.json ?? '';
       return { data: snapshot.json ? parseWorkspace(JSON.parse(snapshot.json)) : createWorkspace(), path: snapshot.databasePath };
     });
-    return this.loading;
+    return this.loading.then(async initial => {
+      // A remounted view must not overwrite newer queued edits with the first loaded snapshot.
+      await this.tail.catch(() => {});
+      return { data: this.rawSnapshot ? parseWorkspace(JSON.parse(this.rawSnapshot)) : initial.data, path: initial.path };
+    });
   }
   save(data: Workspace): Promise<string> {
     let json: string;

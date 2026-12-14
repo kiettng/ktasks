@@ -3,12 +3,13 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import { createDocExtensions } from '../lib/doc-editor-extensions';
 import { Plugin, PluginKey } from '@tiptap/pm/state';
-import { Bold, Italic, Underline, Strikethrough, List, ListOrdered, ListChecks, AlignLeft, AlignCenter, AlignRight, IndentIncrease, IndentDecrease, Undo2, Redo2, Link, Unlink, ImagePlus, Table2, Quote, Code, RemoveFormatting, Highlighter, Type, Minus, Trash2, Plus, ChevronDown } from 'lucide-react';
+import { Bold, Italic, Underline, Strikethrough, List, ListOrdered, ListChecks, AlignLeft, AlignCenter, AlignRight, IndentIncrease, IndentDecrease, Undo2, Redo2, Link, Unlink, ImagePlus, Table2, Quote, Code, RemoveFormatting, Highlighter, Type, Minus, ChevronDown } from 'lucide-react';
 import type { ProjectDoc } from '../lib/model';
 import { isRichText, plainToRichText, richTextPlainText, safeDocLink, safeImageSource } from '../lib/rich-text';
 import { TaskSelect } from './task-select';
 import { Modal } from './workspace-forms';
 import { trackDocJob } from '../lib/doc-editor-jobs';
+import { DocTableTools, InsertTableDialog } from './doc-table-tools';
 
 interface Props {
   doc: ProjectDoc;
@@ -48,6 +49,7 @@ export function DocsEditor({ doc, change, header, maxBytes }: Props) {
   const [imageBusy, setImageBusy] = useState(false);
   const [linkOpen, setLinkOpen] = useState(false);
   const [linkUrl, setLinkUrl] = useState('');
+  const [tableOpen, setTableOpen] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const imageHandler = useRef<(file: File) => void>(() => {});
   const signature = useRef('');
@@ -164,17 +166,12 @@ export function DocsEditor({ doc, change, header, maxBytes }: Props) {
         <button type="button" className="ribbon-insert" disabled={!editor} onMouseDown={e=>e.preventDefault()} onClick={()=>{setLinkUrl(editor?.getAttributes('link').href??'');setLinkOpen(true);}}><Link size={18}/>Liên kết</button>
         <button type="button" className="ribbon-insert" disabled={!editor || imageBusy} onMouseDown={e=>e.preventDefault()} onClick={()=>fileInput.current?.click()}><ImagePlus size={18}/>{imageBusy?'Đang đọc…':'Ảnh'}</button>
       </div><div className="ribbon-tools">
-        <button type="button" className="ribbon-insert" disabled={!editor} onMouseDown={e=>e.preventDefault()} onClick={()=>editor?.chain().focus().insertTable({rows:3,cols:3,withHeaderRow:true}).run()}><Table2 size={18}/>Bảng 3 × 3</button>
+        <button type="button" className="ribbon-insert" disabled={!editor} onMouseDown={e=>e.preventDefault()} onClick={()=>setTableOpen(true)}><Table2 size={18}/>Bảng</button>
         {state?.link && tool('Bỏ liên kết', <Unlink size={17}/>, ()=>editor?.chain().focus().unsetLink().run())}
       </div><small>Chèn</small></div>
     </div>
-    {state?.table && <div className="table-actions" role="toolbar" aria-label="Chỉnh sửa bảng">
-      <button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>editor?.chain().focus().addRowAfter().run()}><Plus size={14}/>Thêm hàng</button>
-      <button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>editor?.chain().focus().addColumnAfter().run()}><Plus size={14}/>Thêm cột</button>
-      <button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>editor?.chain().focus().deleteRow().run()}>Xóa hàng</button>
-      <button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>editor?.chain().focus().deleteColumn().run()}>Xóa cột</button>
-      <button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>editor?.chain().focus().deleteTable().run()}><Trash2 size={14}/>Xóa bảng</button>
-    </div>}
+    {state?.table && editor && <DocTableTools editor={editor}/>}
+    {tableOpen && editor && <InsertTableDialog editor={editor} close={()=>setTableOpen(false)}/>}
     {error && <div role="alert" className="doc-editor-error">{error}<button type="button" onClick={()=>setError('')}>Đóng</button></div>}
     {header}
     <EditorContent editor={editor} className="doc-rich-content"/>

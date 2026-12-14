@@ -1,3 +1,12 @@
+# KTask 1.7.0 — 14/12/2026
+
+- Kéo mép để đổi độ rộng sidebar, panel chi tiết, cây sổ ghi chú và danh sách trang Docs. Có ô nhập px, nút tăng/giảm, đặt mặc định và phím tắt; tự nhớ độ rộng trên máy.
+- Bố cục tự thu theo cửa sổ để dành vùng soạn thảo. Chỉnh khung chi tiết vẫn dùng được cùng nút mở rộng/thu gọn.
+- Chèn bảng với số hàng/cột tùy chọn; chọn vùng bằng hộp thoại, hàng, cột hoặc toàn bảng. Gộp và tách ô, giữ nội dung và hỗ trợ hoàn tác/làm lại.
+- Thêm/xóa hàng/cột, bật/tắt hàng/cột/ô tiêu đề. Định dạng nền, màu/kiểu/độ dày viền, đệm ô, căn ngang/dọc, rộng cột và cao hàng.
+- Định dạng bảng có trong SQLite và sao lưu JSON; đọc lại ghi chú của các bản trước.
+- Sửa bộ lưu trữ để khi giao diện được gắn lại không nạp nhầm bản dữ liệu ban đầu đã cũ.
+
 # KTask 1.6.0 — 27/11/2026
 
 - Tên hiển thị KTask, logo tick trắng trên nền xanh, sidebar navy và không gian làm việc trắng theo mẫu đã chọn.

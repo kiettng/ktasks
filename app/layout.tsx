@@ -33,3 +33,4 @@ import "./flexible-workspace.css";
 import "./ktasks-workspace.css";
 
 import "./precise-workspace.css";
+import "./adjustable-workspace.css";

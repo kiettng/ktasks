@@ -1,0 +1,65 @@
+/* KTask 1.7: resizable work areas and contextual table tools. */
+.precise-app { position:relative; }
+.precise-app .main-shell, .notebooks-body { position:relative; }
+.pane-boundary { position:absolute; width:10px; z-index:35; }
+.pane-resize-handle { width:10px; height:100%; display:flex; justify-content:center; padding:0; border:0; background:transparent; cursor:col-resize; touch-action:none; }
+.pane-resize-handle > span { display:block; width:2px; height:100%; background:transparent; transition:background .12s; }
+.pane-resize-handle:hover > span, .pane-resize-handle:focus-visible > span { background:#2563eb; }
+.pane-resize-handle:focus-visible { outline:2px solid #2563eb; outline-offset:-2px; }
+.sidebar-pane-boundary { top:60px; bottom:0; left:calc(var(--sidebar-pane-width) - 5px); }
+.details-pane-boundary { top:0; bottom:0; right:calc(var(--detail-pane-width) - 5px); }
+.notebook-pane-boundary { top:0; bottom:0; left:calc(var(--notebook-pane-width) - 5px); }
+.pages-pane-boundary { top:0; bottom:0; left:calc(var(--notebook-pane-width) + var(--page-pane-width) - 5px); }
+.pane-size-popover { position:absolute; top:12px; left:12px; width:238px; padding:14px; background:#fff; color:#172033; border:1px solid #d7e1ef; border-radius:8px; box-shadow:0 8px 28px #17203322; cursor:default; font-size:13px; }
+.details-pane-boundary .pane-size-popover { left:auto; right:12px; width:224px; }
+.pane-size-popover header, .pane-size-popover > div { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.pane-size-popover header { margin-bottom:12px; }
+.pane-size-popover label { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+.precise-app .pane-size-popover input { width:80px; min-height:36px; padding:6px!important; border:1px solid #cbd5e1!important; border-radius:5px; background:#fff; color:#172033; font-size:14px; }
+.pane-size-popover > div button, .pane-size-popover .pane-reset { display:flex; align-items:center; justify-content:center; gap:5px; min-height:38px; padding:7px; border:1px solid #dbe3ef; background:#f8fafc; border-radius:5px; color:#334155; }
+.pane-size-popover > div button:disabled { opacity:.4; cursor:default; }
+.pane-size-popover .pane-reset { width:100%; margin:8px 0; background:#eff4ff; color:#1d4ed8; }
+.pane-size-popover small { color:#64748b; font-size:12px; line-height:1.5; display:block; }
+.is-pane-resizing, .is-pane-resizing * { cursor:col-resize!important; user-select:none!important; }
+.pane-preference-error { position:fixed; z-index:90; bottom:12px; right:16px; max-width:min(400px,90vw); background:#fff7ed; color:#92400e; border:1px solid #fed7aa; padding:10px 14px; border-radius:6px; font-size:13px; }
+@media(min-width:900px) {
+  .precise-app.focus-app { grid-template-columns:var(--sidebar-pane-width,240px) minmax(0,1fr); }
+  .precise-app .workspace-brand { width:var(--sidebar-pane-width,240px); min-width:var(--sidebar-pane-width,240px); }
+  .precise-app .workspace-sidebar { width:var(--sidebar-pane-width,240px); }
+  .precise-app .main-shell .task-details { width:var(--detail-pane-width,360px); min-width:300px; }
+  .precise-app .notebooks-tree { width:var(--notebook-pane-width); flex-basis:var(--notebook-pane-width); }
+  .precise-app .notebook-pages { width:var(--page-pane-width); flex-basis:var(--page-pane-width); }
+}
+@media(max-width:899px) { .pane-boundary { display:none; } }
+.doc-table-tools { flex-shrink:0; background:#f1f5ff; border-bottom:1px solid #d6e1f5; padding:8px 12px; }
+.table-tools-main { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.table-selection-summary { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-right:6px; color:#334155; font-size:12px; }
+.table-selection-summary small { color:#64748b; font-size:11px; }
+.table-tools-main > button, .table-format-grid > button, .table-color-field > button { display:flex; align-items:center; justify-content:center; gap:6px; min-height:31px; padding:5px 9px; font-size:12px; border:1px solid #cbd8ee; border-radius:5px; color:#334155; background:#fff; }
+.table-tools-main > button.active { background:#dce8ff; border-color:#aac2f4; color:#1d4ed8; }
+.table-tools-main > button:disabled { opacity:.4; cursor:default; }
+.precise-app .doc-table-tools .task-select-trigger.is-control { font-size:12px; padding:5px 8px; min-height:31px; background:#fff; }
+.table-format-grid { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-end; margin-top:10px; padding-top:10px; border-top:1px solid #d8e2f4; }
+.precise-app .doc-rich-content { min-height:0; }
+.doc-rich-content .tiptap th, .doc-rich-content .tiptap td { min-width:25px; }
+.notebook-editor { overflow:hidden; }
+.table-properties-body { display:flex; flex-direction:column; gap:14px; }
+.table-properties-caption { font-size:13px; color:#64748b; }
+.table-format-preview { min-height:80px; max-height:130px; overflow:auto; padding:12px; display:flex; flex-direction:column; border-radius:4px; font-size:15px; color:#172033; }
+.table-format-preview > span { width:100%; }
+.table-properties-body .table-format-grid { gap:14px 20px; margin-top:0; }
+.table-properties-body .table-format-grid > button { display:flex; align-items:center; justify-content:center; gap:6px; padding:7px 10px; min-height:34px; border:1px solid #cbd8ee; border-radius:5px; font-size:13px; }
+.table-color-field, .table-number-field, .table-select-field { display:flex; flex-direction:column; align-items:flex-start; gap:5px; color:#475569; font-size:12px; }
+.table-color-field { display:grid; grid-template-columns:auto auto; align-items:center; gap:5px; }
+.table-color-field > span { grid-column:1/-1; }
+.table-color-field .preset-color-trigger { width:32px; height:31px; }
+.table-color-field > button { padding:5px 6px; font-size:11px; }
+.table-number-field input { width:84px; min-height:31px; padding:5px 7px!important; border:1px solid #cbd8ee!important; background:#fff; color:#172033; border-radius:4px; font-size:12px; }
+.table-select-field .task-select-trigger { min-width:70px; }
+.table-size-help { flex-basis:100%; color:#64748b; font-size:11px; }
+.table-dialog-fields, .table-range-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.table-header-choice, .table-range-fields > p { grid-column:1/-1; }
+.table-header-choice { display:flex; align-items:center; gap:9px; font-size:14px; }
+.table-header-choice input { width:17px; height:17px; }
+.table-range-fields > p { font-size:14px; color:#64748b; line-height:1.6; }
+@media(max-width:650px) { .doc-table-tools { padding:7px; } .table-tools-main { gap:5px; } .table-format-grid { gap:8px; } .table-selection-summary { flex-basis:100%; } }

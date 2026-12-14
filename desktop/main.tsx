@@ -15,3 +15,4 @@ import "../app/flexible-workspace.css";
 import "../app/ktasks-workspace.css";
 
 import "../app/precise-workspace.css";
+import "../app/adjustable-workspace.css";

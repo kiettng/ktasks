@@ -2,7 +2,7 @@
 
 Ứng dụng quản lý dự án và công việc cá nhân bằng tiếng Việt. Bản Windows hoạt động offline với Tauri 2 và SQLite; bản web cục bộ lưu dữ liệu trong trình duyệt.
 
-## Tải bản Windows 1.6.0
+## Tải bản Windows 1.7.0
 
 [Tải KTask tại GitHub Releases](https://github.com/kiettng/ktasks/releases/latest).
 
@@ -21,6 +21,8 @@ Xem [hướng dẫn Windows](docs/HUONG-DAN-WINDOWS.md) để cài đặt, cập
 - Tô màu cả hàng theo điều kiện; checkbox canh giữa.
 - Docs ở sidebar: mỗi dự án có một sổ, chia mục và trang; tự lưu khi nhập và đóng ứng dụng.
 - Soạn ghi chú có heading, font/cỡ chữ, màu/tô sáng, danh sách/checklist, căn lề/thụt dòng, liên kết, bảng và ảnh nhúng offline.
+- Co giãn sidebar, khung chi tiết, sổ ghi chú và danh sách trang; nhập kích thước hoặc dùng bàn phím, tự nhớ trên máy.
+- Bảng Docs: chọn vùng, gộp/tách ô, thêm/xóa hàng/cột, tiêu đề, nền/viền, căn lề và kích thước hàng/cột.
 - Xuất/nhập JSON, xác thực bản sao lưu và hoàn tác xóa.
 
 [Hướng dẫn sử dụng](docs/HUONG-DAN.md) · [Thay đổi phiên bản](CHANGELOG.md) · [Cấu trúc dự án](docs/PROJECT-STRUCTURE.md)
@@ -56,6 +58,6 @@ Kết quả build ở `outputs/release`; ZIP mã nguồn ở `outputs/ktasks-sou
 
 `pnpm test` chạy kiểm thử model, lưu trữ, định dạng màu, Docs và cấu hình cột. Các script browser/native trong `tests/` dùng Playwright; đặt `MYNOTE_PLAYWRIGHT` nếu package nằm ngoài project. Phiên native QA dùng hồ sơ SQLite/WebView2 tạm riêng.
 
-[Kết quả kiểm thử 1.6.0](docs/testing/KTASK-1.6.0.md) · [Thiết kế 1.6](docs/design-system/ktask-1.6.md) · [Kiểm tra sau tổ chức repo](docs/testing/REPOSITORY-CHECKS.md)
+[Kết quả kiểm thử 1.7.0](docs/testing/KTASK-1.7.0.md) · [Thiết kế 1.7](docs/design-system/ktask-1.7.md) · [Kiểm tra sau tổ chức repo](docs/testing/REPOSITORY-CHECKS.md)
 
 Dữ liệu cá nhân, bản sao lưu, toolchain, cache và bộ cài được giữ ngoài lịch sử Git. Định danh ứng dụng, tên SQLite và các khóa lưu trữ cũ được giữ để cập nhật từ MYNOTE/MYTASK.

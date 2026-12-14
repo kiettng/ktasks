@@ -1,10 +1,10 @@
 # KTask cho Windows
 
-Bản 1.6 dùng tên KTask, logo tick xanh và sidebar navy. Docs có sổ theo dự án, mục/trang và trình soạn thảo có định dạng. Giữ word wrap theo cột, tô màu hàng theo điều kiện và checkbox canh giữa.
+Bản 1.7 dùng tên KTask, logo tick xanh và sidebar navy. Docs có sổ theo dự án, mục/trang và trình soạn thảo có định dạng. Giữ word wrap theo cột, tô màu hàng theo điều kiện và checkbox canh giữa.
 
 ## Cài đặt và mở ứng dụng
 
-1. Mở **KTask-Setup.exe** từ [GitHub Releases](https://github.com/kiettng/ktasks/releases/latest) hoặc thư mục `releases/1.6.0` bên cạnh mã nguồn.
+1. Mở **KTask-Setup.exe** từ [GitHub Releases](https://github.com/kiettng/ktasks/releases/latest) hoặc thư mục `releases/1.7.0` bên cạnh mã nguồn.
 2. Chọn tiếng Việt hoặc English, làm theo trình cài đặt rồi mở KTask từ Start Menu.
 3. KTask chạy trực tiếp trên máy, không cần mở trình duyệt, máy chủ, Netlify hay Supabase. Máy sử dụng không cần cài Node.js hoặc Rust.
 
@@ -12,12 +12,12 @@ Bộ cài dành cho **Windows 10/11 x64**, cài cho tài khoản hiện tại. C
 
 `KTask.exe` là file chạy trực tiếp để thử nhanh trên máy đã có WebView2. Khi dùng lâu dài hoặc chuyển sang máy khác, nên dùng `KTask-Setup.exe`.
 
-## Cập nhật từ MYNOTE, MYTASK hoặc KTASKS 1.5
+## Cập nhật từ MYNOTE, MYTASK hoặc KTask bản trước
 
 1. Trong bản đang dùng, xuất một bản sao lưu JSON.
 2. Đóng cửa sổ MYNOTE/MYTASK/KTask đang chạy.
-3. Mở bộ cài KTask 1.6 và cài cập nhật vào thư mục hiện tại. Không cần tự gỡ bản cũ trước. Giữ dữ liệu nếu trình cài đặt hỏi lựa chọn xóa dữ liệu.
-4. Mở KTask. Bản 1.6 dùng cùng định danh ứng dụng, đường dẫn SQLite và định dạng dữ liệu của các bản trước nên đọc lại dự án, công việc và subtask hiện có.
+3. Mở bộ cài KTask 1.7 và cài cập nhật vào thư mục hiện tại. Không cần tự gỡ bản cũ trước. Giữ dữ liệu nếu trình cài đặt hỏi lựa chọn xóa dữ liệu.
+4. Mở KTask. Bản 1.7 dùng cùng định danh ứng dụng, đường dẫn SQLite và định dạng dữ liệu của các bản trước nên đọc lại dự án, công việc và subtask hiện có.
 
 Mở phần **Cài đặt & dữ liệu** bằng avatar ở góc phải hoặc mục **Sao lưu & dữ liệu** bên trái.
 
@@ -32,6 +32,9 @@ SQLite có giao dịch để tránh ghi dở và giữ tối đa 20 phiên dữ 
 Giao diện và dữ liệu hoạt động offline; bản này chưa đồng bộ giữa nhiều máy.
 
 ## Các tính năng mới
+
+- **Co giãn khung**: kéo đường chia sidebar, chi tiết, cây sổ và danh sách trang Docs. Nhấn đường chia để nhập px; hỗ trợ phím mũi tên, Shift và Home. Tự nhớ độ rộng trên máy.
+- **Bảng Docs nâng cao**: chọn vùng, gộp/tách ô, hàng/cột, tiêu đề, màu nền/viền, căn lề và kích thước. Xem hướng dẫn chi tiết trong HUONG-DAN.md. Bản sao có định dạng bảng nâng cao nên được mở bằng 1.7 trở lên.
 
 - **Docs** ở sidebar lưu sổ riêng từng dự án, có mục và trang; tự lưu cả khi đóng ứng dụng. Trang hỗ trợ định dạng, checklist, bảng, liên kết và ảnh nhúng. Mọi nội dung có trong bản sao lưu JSON.
 - **Cột → biểu tượng Xuống dòng** bật/tắt word wrap riêng cho tên task hoặc cột text.

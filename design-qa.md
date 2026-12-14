@@ -1,21 +1,15 @@
-# KTask 1.6.0 — visual and interaction QA
+# KTask 1.7.0 — visual and interaction QA
 
-final result: passed
+Reviewed at 1280 × 720 using the production static frontend and synthetic data on a separate local origin. The approved 1.6 navy/white composition, logo, colors and typography remain in place.
 
-Reviewed the approved List reference and the implementation at the same 1635 × 962 viewport, with MLC, PMIS, report task, subtasks and the inspector open. The fixture contains representative sample data, not the user's private database.
+Verified all four pane boundaries by pointer drag; the inspector also by keyboard and numeric entry. Reload restored the saved widths. Notebook tree and page list remain fitted to available space without a jump at the end of dragging.
 
-Evidence, inspected together at full layout and focused scale:
+Verified table insertion, rectangular region selection, merge, split, undo, add-row, cell fill, border and dimensions. Content and merged-cell styles survived reload. The contextual toolbar and a separate properties dialog leave the editor usable at ordinary laptop height. The editor owns its scroll and the footer/header remain visible.
 
-- [Side-by-side comparison](docs/qa/ktask-1.6/ktask-1.6-comparison.png)
-- [Focused workspace comparison](docs/qa/ktask-1.6/ktask-1.6-comparison-detail.png)
-- [List](docs/qa/ktask-1.6/ktask-1.6-list.png), [Board](docs/qa/ktask-1.6/ktask-1.6-board.png), [Overview](docs/qa/ktask-1.6/ktask-1.6-overview.png), [Docs](docs/qa/ktask-1.6/ktask-1.6-docs.png)
+At 390 × 844 the document root had no horizontal overflow. Resize handles are hidden for the compact layout. The table-properties dialog and Xong button remained visible; the viewport override was reset. Final production check recorded no browser errors.
 
-The implementation preserves the approved navy/white composition, blue check logo and primary actions, rectangular solid badges, aligned task grid and right inspector. Docs moves to the main sidebar as requested after the mockup. Existing group order, stored colors and the subtask data model remain compatible; the mockup's independent subtask status/date fields were not invented in user data.
+Evidence: [Docs table](docs/qa/ktask-1.7/docs-table.png), [table properties](docs/qa/ktask-1.7/table-format.png), [compact properties](docs/qa/ktask-1.7/table-format-mobile.png).
 
-Issues corrected during review: toolbar wrapping at the reference width; excessive group spacing; small/pale subtask input text; inherited dashed completion controls; wrapped inspector labels; narrow Docs editor; missing accessible name on compact global search. Font remains user-selectable at 14/16/18px. All columns remain user-resizable and horizontally scroll within their panel.
+The Windows EXE starts with a separate QA SQLite/WebView profile and reads previous data. A locked Windows session currently prevents direct native input; this is a test coverage limitation, not a claimed native interaction pass. See [full 1.7 verification](docs/testing/KTASK-1.7.0.md).
 
-Interaction checks used the real production frontend: column reorder and keyboard resize, category grouping reflected in Board, Docs project isolation and section/page navigation, rich text formatting/highlight/alignment/indent/undo, checklist, table editing, local embedded image, safe link, duplicate/move, reload persistence and Ctrl+K. No new browser error logs were recorded in that production run.
-
-At 390 × 844 the document root remained 390px wide. Navigation and notebook tree collapse; the ribbon scrolls within its pane and all content controls remain reachable. The temporary viewport override was reset after testing. No outstanding P0/P1/P2 visual or interaction findings remain in the reviewed scope.
-
-The Docs layout is an extension of the approved design with OneNote-inspired controls, not a claim to reproduce OneNote's freeform canvas, handwriting or cloud sync.
+Previous visual evidence is retained under docs/qa/ktask-1.6 and [1.6 verification](docs/testing/KTASK-1.6.0.md).

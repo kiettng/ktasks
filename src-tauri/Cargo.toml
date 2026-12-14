@@ -1,6 +1,6 @@
 [package]
 name = "mynote"
-version = "1.6.0"
+version = "1.7.0"
 description = "KTask — Offline project manager"
 authors = ["KTASKS"]
 edition = "2021"

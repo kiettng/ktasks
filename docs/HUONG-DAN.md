@@ -1,4 +1,4 @@
-# KTask 1.6
+# KTask 1.7
 
 Nếu dùng bản ứng dụng Windows, xem `HUONG-DAN-WINDOWS.md` để cài đặt và chuyển dữ liệu. Các hướng dẫn mở máy chủ và localStorage bên dưới dành cho bản website; các thao tác quản lý công việc dùng chung.
 
@@ -15,6 +15,14 @@ Mã nguồn ở thư mục `ktasks`. Bản Windows chạy trực tiếp với SQ
 - Hai chế độ công việc **Danh sách / Board** dùng chung dữ liệu. Tab Bảng/Table đã được bỏ; lựa chọn Table cũ tự chuyển sang Danh sách. Tab **Tổng quan** trong dự án hiển thị thống kê riêng của dự án.
 - Danh sách nhóm theo Đang làm, Tiếp nhận, Hoàn thành; nhấn tên nhóm để thu gọn hoặc mở ra.
 - Tìm theo tên và mô tả, lọc trạng thái, bật/tắt Ẩn hoàn thành. Ctrl+K đưa con trỏ vào ô tìm kiếm ở khu vực công việc.
+
+## Co giãn các khung
+
+- Kéo đường chia giữa sidebar và nội dung, hoặc mép trái của panel chi tiết để đổi độ rộng.
+- Trong Docs, kéo đường chia cây sổ ghi chú/danh sách trang và danh sách trang/vùng soạn thảo. Dùng nút **Hiện sổ ghi chú** nếu cây đang thu gọn.
+- Nhấn vào đường chia để nhập độ rộng px, tăng/giảm hoặc chọn **Mặc định**. Nhấp đúp đường chia cũng khôi phục độ rộng mặc định.
+- Dùng Tab đến đường chia, bấm ←/→ để chỉnh 10px, Shift + ←/→ để chỉnh 50px, Home để mặc định. Escape hủy thao tác kéo đang thực hiện.
+- Độ rộng được nhớ trên máy, không nằm trong sao lưu JSON. Khi cửa sổ hẹp, khung tự thu để giữ chỗ cho nội dung; màn hình nhỏ dùng bố cục thu gọn.
 
 ## Thêm và sửa task ngay trên Danh sách
 
@@ -46,10 +54,21 @@ Mã nguồn ở thư mục `ktasks`. Bản Windows chạy trực tiếp với SQ
 - Chọn dự án → mục → trang. **Thêm mục** để phân loại; bút cạnh tên mục để đổi tên. Xóa mục sẽ chuyển các trang sang một mục còn lại.
 - **Thêm trang** tạo ghi chú trong mục hiện tại. Sửa tiêu đề trực tiếp; menu **Mục của trang** chuyển sang mục khác trong cùng dự án. Có nút nhân bản, xóa và hoàn tác xóa trang.
 - Ribbon hỗ trợ heading 1–6, font/cỡ chữ, đậm/nghiêng/gạch chân/gạch ngang, màu chữ/tô sáng, danh sách, checklist, căn lề/thụt dòng, trích dẫn/code và đường phân cách.
-- **Liên kết** chấp nhận http/https/mailto. **Bảng 3 × 3** tạo bảng; đặt con trỏ vào bảng để thêm/xóa hàng, cột hoặc bảng. Kéo mép cột để chỉnh độ rộng.
+- **Liên kết** chấp nhận http/https/mailto. **Bảng** mở hộp chọn số hàng/cột và hàng tiêu đề; xem các thao tác bảng bên dưới.
 - **Ảnh** hoặc dán/kéo ảnh PNG, JPG, WebP vào trang; ảnh được tối ưu và nhúng offline. File đầu vào tối đa 8 MB/40 megapixel, cạnh dài tối đa 1400px sau tối ưu.
 - Ctrl+B/I/U định dạng, Ctrl+Z/Y hoàn tác/làm lại. Ô tìm hoặc Ctrl+K tìm toàn bộ tiêu đề/nội dung Docs theo dự án. Nút thu gọn cây giúp mở rộng vùng nhập liệu.
 - Nội dung tự lưu và có trong SQLite/JSON. Trang tối đa 100.000 ký tự, dữ liệu định dạng tối đa 4 MB; tổng workspace tối đa 15 MB. Bản web còn phụ thuộc dung lượng lưu trữ của trình duyệt. Dùng bản Windows cho nhiều ảnh/ghi chú.
+
+## Bảng trong Docs
+
+1. Nhấn **Bảng**, chọn số hàng/cột từ 1 đến 30 và bật/tắt hàng đầu là tiêu đề → **Chèn bảng**.
+2. Đặt con trỏ vào bảng để hiện **Công cụ bảng**. Menu **Chọn ô** cho phép chọn hàng, cột, toàn bảng hoặc **Chọn vùng ô…** theo số hàng/cột đầu và cuối (bắt đầu từ 1). Cũng có thể kéo chuột qua nhiều ô.
+3. Chọn ít nhất hai ô liền nhau rồi nhấn **Gộp ô**. Đặt con trỏ trong ô đã gộp rồi nhấn **Tách ô**. Nội dung các ô được giữ trong ô đầu khi tách; thao tác này không tự phân chia lại từng đoạn về vị trí trước khi gộp. Dùng **Hoàn tác** nếu muốn phục hồi chính xác bảng trước đó.
+4. **Hàng & cột** thêm trước/sau, xóa hàng/cột đang chọn, bật/tắt hàng đầu/cột đầu/ô tiêu đề hoặc xóa bảng. Ctrl+Z/Y hoàn tác/làm lại.
+5. **Định dạng** áp dụng cho các ô đang chọn: nền, màu/kiểu/độ dày viền, đệm, căn ngang và căn dọc. Có xem trước và **Xóa định dạng ô** để bỏ kiểu riêng, giữ nội dung.
+6. Nhập **Rộng cột** hoặc **Cao hàng** bằng px. Giá trị **0** để tự động. Rộng áp dụng cho các cột được chọn xuyên suốt bảng; cao áp dụng cho các hàng được chọn. Nội dung dài vẫn có thể làm hàng cao hơn giá trị đặt. Kéo mép cột trong bảng cũng đổi độ rộng.
+
+Định dạng được tự lưu ngay, nhấn **Xong** để đóng hộp thoại. Gộp ô, màu, viền và kích thước bảng có trong JSON sao lưu. Bản 1.7 đọc được ghi chú cũ; nên mở bản sao có định dạng nâng cao bằng 1.7 trở lên.
 
 ## Word wrap và màu hàng theo điều kiện
 
@@ -144,4 +163,4 @@ pnpm test:e2e
 node tests/focus-preview.mjs
 ```
 
-Kiểm thử tạo browser context riêng, không sửa dữ liệu cá nhân. Giao diện 1.6 dùng Segoe UI/Arial có sẵn trên máy; tài nguyên cũ được giữ kèm giấy phép để phục vụ các bản thiết kế trước.
+Kiểm thử tạo browser context riêng, không sửa dữ liệu cá nhân. Giao diện dùng Segoe UI/Arial có sẵn trên máy; tài nguyên cũ được giữ kèm giấy phép để phục vụ các bản thiết kế trước.

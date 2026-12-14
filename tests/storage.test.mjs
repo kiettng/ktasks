@@ -54,3 +54,11 @@ test('native round-trip keeps icon, colors, fields and subtasks', async () => {
   const loaded = await repository.load(); assert.deepEqual(loaded.data,data); assert.equal(loaded.path,'test.sqlite3');
   assert.equal(await repository.save(loaded.data),json);
 });
+
+test('a remounted view loads the latest queued snapshot instead of the initial cached workspace', async () => {
+  const original=createWorkspace();let persisted=JSON.stringify(original),revision=1,reads=0;
+  const repository=new WorkspaceRepository({read:async()=>{reads++;return {json:persisted,revision,databasePath:'test.sqlite3'};},write:async(json,expected)=>{await new Promise(resolve=>setTimeout(resolve,10));assert.equal(expected,revision);persisted=json;return ++revision;}});
+  await repository.load();const next=structuredClone(original);next.projects[0].name='Latest saved notebook';
+  const saving=repository.save(next);const remounted=await repository.load();await saving;
+  assert.equal(remounted.data.projects[0].name,'Latest saved notebook');assert.equal(remounted.path,'test.sqlite3');assert.equal(reads,1);
+});

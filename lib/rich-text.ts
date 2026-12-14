@@ -29,7 +29,7 @@ function attrsValid(type: string, attrs: Record<string, unknown>) {
   const keys: Record<string, string[]> = {
     paragraph: ['textAlign', 'indent'], heading: ['level', 'textAlign', 'indent'], orderedList: ['start', 'type'],
     taskItem: ['checked'], codeBlock: ['language'], image: ['src', 'alt', 'title', 'width', 'height'],
-    table: [], tableRow: [], tableCell: ['colspan', 'rowspan', 'colwidth', 'align'], tableHeader: ['colspan', 'rowspan', 'colwidth', 'align'],
+    table: [], tableRow: ['rowHeight'], tableCell: ['colspan', 'rowspan', 'colwidth', 'align', 'backgroundColor', 'verticalAlign', 'borderColor', 'borderWidth', 'borderStyle', 'cellPadding'], tableHeader: ['colspan', 'rowspan', 'colwidth', 'align', 'backgroundColor', 'verticalAlign', 'borderColor', 'borderWidth', 'borderStyle', 'cellPadding'],
     link: ['href', 'target', 'rel', 'class', 'title'], highlight: ['color'],
     textStyle: ['color', 'backgroundColor', 'fontFamily', 'fontSize', 'lineHeight'],
   };
@@ -47,11 +47,16 @@ function attrsValid(type: string, attrs: Record<string, unknown>) {
     if (['alt', 'title'].includes(key) && !short(value, 300)) return false;
     if (['width', 'height'].includes(key) && (!Number.isInteger(Number(value)) || Number(value) < 32 || Number(value) > 3000)) return false;
     if (['colspan', 'rowspan'].includes(key) && (!Number.isInteger(value) || Number(value) < 1 || Number(value) > 30)) return false;
-    if (key === 'colwidth' && (!Array.isArray(value) || value.length > 30 || value.some(n => !Number.isInteger(n) || n < 25 || n > 3000))) return false;
+    if (key === 'colwidth' && (!Array.isArray(value) || value.length > 30 || value.some(n => !Number.isInteger(n) || (n !== 0 && (n < 25 || n > 3000))))) return false;
+    if (key === 'rowHeight' && (!Number.isInteger(value) || Number(value)<24 || Number(value)>600)) return false;
+    if (key === 'verticalAlign' && !['top','middle','bottom'].includes(String(value))) return false;
+    if (key === 'borderStyle' && !['solid','dashed','dotted'].includes(String(value))) return false;
+    if (key === 'borderWidth' && (!Number.isInteger(value) || Number(value)<0 || Number(value)>6)) return false;
+    if (key === 'cellPadding' && (!Number.isInteger(value) || Number(value)<0 || Number(value)>24)) return false;
     if (key === 'href' && (typeof value !== 'string' || !safeDocLink(value))) return false;
     if (key === 'target' && !['_blank', '_self'].includes(String(value))) return false;
     if (['class', 'rel'].includes(key) && (!short(value, 120) || !/^[\w\s-]*$/.test(String(value)))) return false;
-    if (['color', 'backgroundColor'].includes(key) && !safeColor(value)) return false;
+    if (['color', 'backgroundColor', 'borderColor'].includes(key) && !safeColor(value)) return false;
     if (key === 'fontFamily' && (!short(value, 120) || !/^[\p{L}\d\s,'"-]+$/u.test(String(value)))) return false;
     if (key === 'fontSize' && (typeof value !== 'string' || !/^(?:[8-9]|[1-6]\d|7[0-2])(?:px|pt)$/.test(value))) return false;
     if (key === 'lineHeight' && !/^(?:normal|[1-3](?:\.\d{1,2})?)$/.test(String(value))) return false;
